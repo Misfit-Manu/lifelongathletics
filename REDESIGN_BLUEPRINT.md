@@ -36,12 +36,44 @@ specific tells. Current site, diagnosed:
 
 ---
 
-## 2. Positioning — behaviour change first
+## 2. Positioning — the core idea
 
-### The locked idea (new emphasis)
+### The central idea (owner's words, 2026-12-04)
+> **A normal person, living with an athlete's discipline.**
+>
+> Athletes don't run on motivation. They run on *systems* — training, sleep, recovery, nutrition and
+> mental state, all tracked, reviewed and adjusted, **professionally**. Almost nobody outside sport
+> lives that way. **We give an ordinary person that same system**, and we use **neuroscience and
+> behaviour-change techniques** to actually install it.
+>
+> The entry point is **exercise** — because exercise is the single best lever for transformation
+> that is both **physical and mental**.
+
+This is what the brand name has always meant: not *athlete* as in competing — **athlete as in how
+you operate.** A *lifelong* athlete. It's a far stronger, more concrete idea than "longevity," and
+it gives every pillar an obvious reason to exist (it's what athletes actually manage).
+
+### The adherence promise (how we're different)
 > **Most programs don't fail because they're wrong. They fail because you can't keep doing them.**
-> Lifelong Athletics is built around **adherence**: we design training, food and sleep around your
-> real life — and when it doesn't click, **we change the plan, not you.**
+> So adherence is the product: we design training, food, sleep and recovery around your real life —
+> and when it doesn't click, **we change the plan, not you.**
+
+### Why "neuroscience" matters here — the credibility layer
+Every coach claims "behaviour change." Naming the actual mechanisms is what separates this from
+mindset-talk, and it's genuinely what the coaching does:
+
+- **Cue → routine → reward** loops — designing the *cue*, instead of relying on willpower
+- **Implementation intentions** ("when X, I will Y at Z") — the most evidence-backed adherence tool
+- **Environment & friction design** — making the right action the easiest one available
+- **Identity-based habits** — moving from "I should train" to "I'm someone who trains"
+- **Reward prediction / dopamine** — why early wins have to be *felt*, not just logged
+- **Self-efficacy laddering** — starting deliberately below capacity so success is guaranteed
+- **Relapse planning** — the lapse is planned for in advance, not treated as failure
+
+### Exercise as the mental lever (a core message, not a footnote)
+"Exercise is the best way to transform mentally and physically" should be said plainly on the site.
+Most fitness marketing sells aesthetics; selling **mood, focus, stress tolerance and confidence** —
+with training as the delivery mechanism — is both truer and far less crowded.
 
 ### The differentiator, stated plainly
 This is the line from the brief that the whole site should hang on:
@@ -61,35 +93,49 @@ client ("stay consistent!", "no excuses"). Inverting it is the brand.
   It now sits *under* the adherence promise rather than being the headline.
 
 ### Tagline candidates (pick one)
-1. **Train for life. Built to stick.**
-2. **The plan that changes until it fits.**
-3. **Transformation that holds.**
+1. **Live like an athlete. For life.**
+2. **An athlete's system — for a normal life.**
+3. **Train for life. Built to stick.**
 
 ### Homepage H1 candidates (replace the typed animation)
-- **"You don't need more discipline. You need a plan that fits."**
-- **"Strong, pain-free, and still doing it in a year."**
-- **"We change the plan until it sticks."**
+- **"Live like an athlete. Without being one."** ← leads with the core idea
+- **"You don't need more discipline. You need an athlete's system."** ← core idea + adherence
+- **"Train, eat, sleep and recover like an athlete — inside a normal life."**
+- **"We change the plan until it sticks."** ← leads with the differentiator
+
+**Recommendation:** H1 = *"Live like an athlete. Without being one."*, with the sub-headline
+carrying the method and the adherence promise — e.g.
+*"Athletes don't rely on motivation; they run systems. We build you one — training, food, sleep,
+recovery and mind — using neuroscience and behaviour-change science. And when it doesn't click, we
+change the plan, not you."*
 
 ---
 
 ## 3. The five pillars
 
-Given pillars: Behaviour Change · Gut Health · Pain-Free Movement & Strength · Nutrition · Sleep.
+Given pillars: Behaviour Change · Gut Health · Pain-Free Movement & Strength · Nutrition · Sleep —
+plus **Mind / mental health**, which the core idea (§2) adds as a tracked domain ("tracking
+exercise, sleep, recovery, mental health professionally").
 
-**Important structural idea: these are NOT five equal cards.** Behaviour Change is the *engine*;
-the other four are the *domains* it drives. Showing that hierarchy (one wide card + four) both
-communicates the brand and breaks the AI 3/5-card grid.
+**Important structural idea: these are NOT equal cards.** **Behaviour Change is the engine** — the
+neuroscience-driven system that installs the habits. The others are **the domains an athlete
+manages**, and the thing that makes them credible is that we *track and review them weekly, the way
+an athlete does.* Showing that hierarchy (one wide engine + the tracked domains beneath) both
+communicates the brand and breaks the AI equal-card grid.
 
 ```
-            ┌──────────────────────────────────────────────┐
-            │  01  BEHAVIOUR CHANGE  — the engine          │
-            │  "If it doesn't click, we change it."        │
-            └──────────────────────────────────────────────┘
-                 ↓ drives ↓
-  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐
-  │ 02 MOVEMENT│ │03 NUTRITION│ │ 04 GUT     │ │ 05 SLEEP   │
-  │ & STRENGTH │ │            │ │ HEALTH     │ │            │
-  └────────────┘ └────────────┘ └────────────┘ └────────────┘
+      ┌────────────────────────────────────────────────────────┐
+      │  01  BEHAVIOUR CHANGE — the engine                     │
+      │  neuroscience + behaviour-change techniques            │
+      │  "If it doesn't click, we change it."                  │
+      └────────────────────────────────────────────────────────┘
+                   ↓ installs the habits in ↓
+ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+ │02 TRAIN │ │03 FUEL  │ │04 GUT   │ │05 SLEEP │ │06 MIND  │
+ │strength │ │nutrition│ │ health  │ │    &    │ │ mental  │
+ │pain-free│ │         │ │         │ │RECOVERY │ │ health  │
+ └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘
+      ── all five tracked & reviewed weekly, like an athlete ──
 ```
 
 | # | Pillar | Promise (one line) | What's actually in it |
@@ -98,7 +144,20 @@ communicates the brand and breaks the AI 3/5-card grid.
 | 02 | **Pain-Free Movement & Strength** | *"Move without fear — then get strong."* | Assessment → mobility/stability → progressive strength. Post-physio, back/knee/shoulder confidence |
 | 03 | **Nutrition** | *"Food you can keep eating."* | Protein-forward, India-relevant, practical; no elimination theatre |
 | 04 | **Gut Health** | *"Digestion you stop thinking about."* | Fibre & diversity, symptom triage, food reactions, inflammation |
-| 05 | **Sleep** | *"The lever nobody trains."* | Sleep as the multiplier on recovery, hunger, mood — and on adherence itself |
+| 05 | **Sleep & Recovery** | *"The lever nobody trains."* | Sleep as the multiplier on recovery, hunger, mood — and on adherence itself. Rest days, load management, stress |
+| 06 | **Mind** | *"Train the body to change the mind."* | Mental health as a tracked outcome: mood, stress tolerance, focus, confidence — with exercise as the delivery mechanism. Not therapy; we refer out when it's clinical |
+
+### The "athlete protocol" — what makes it concrete
+The word doing the work in the core idea is **"professionally."** Athletes don't just *do* these
+things, they **measure and review** them. So the product should visibly include a weekly loop:
+
+> **Track → review → adjust.** A simple weekly scorecard across the five domains (sessions done,
+> protein hit, sleep hours, gut/digestion, mood & energy), reviewed with the coach, and the plan
+> changed wherever a number says it isn't sticking.
+
+This is worth showing on the site as an actual artifact (a clean scorecard graphic), because it
+turns "we help you change" from a claim into a mechanism. It also makes a strong **lead magnet**:
+*"The Lifelong Athlete Weekly Scorecard"* — free download, email capture, top of the coaching funnel.
 
 ### These pillars are already backed by real content (big advantage)
 The site is not starting from zero — existing pages map straight onto the pillars:
@@ -251,11 +310,12 @@ Replacing the current hero → who → services → method → testimonials → 
 
 | # | Section | Content |
 |---|---|---|
-| 1 | **Hero** (`--paper`, asymmetric 7/5) | Mono eyebrow `LIFELONG ATHLETICS`. H1: *"You don't need more discipline. You need a plan that fits."* Sub: one sentence on adherence. Two CTAs: **Apply for coaching** / **Start learning free**. Right panel: **muted client-training video loop**. No typed animation. |
+| 1 | **Hero** (`--paper`, asymmetric 7/5) | Mono eyebrow `LIFELONG ATHLETICS`. H1: *"Live like an athlete. Without being one."* Sub: the athlete-system + adherence sentence from §2. Two CTAs: **Apply for coaching** / **Start learning free**. Right panel: **muted client-training video loop**. No typed animation. |
 | 2 | **The problem** (`--paper-2`) | Short, honest: people quit not from laziness but because the plan ignored their life. 3 hard-hitting lines, no cards. Could reuse the hormones page's "message that never arrived" device — a plan that never fit. |
 | 3 | **The promise** (`--blue-deep`, full-bleed) | The big statement: **"If it doesn't click, we change it."** / "Adherence is our job, not yours." Large type, nothing else. This is the page's emotional centre. |
-| 4 | **The five pillars** (`--paper`) | The 1-wide + 4 layout from §3. Behaviour Change as the engine; 4 domains beneath. Each links to its pillar page. |
-| 5 | **How it works** (`--paper-2`) | 3–4 real steps of the adherence loop: Assess → Design around your week → Weekly check-in → **Change the plan if it didn't click**. Make step 4 visually the hero of the diagram — it's the differentiator. Links to `/how-it-works`. |
+| 4 | **The system — the pillars** (`--paper`) | The engine + tracked-domains layout from §3. Behaviour Change (neuroscience) as the wide engine card; **Train · Fuel · Gut · Sleep & Recovery · Mind** beneath. Each links to its pillar page. |
+| 5 | **How it works — the athlete loop** (`--paper-2`) | Assess → design around your actual week → **track the five domains** → weekly review → **change the plan if it didn't click.** Make the last step the visual hero of the diagram — it's the differentiator. Show the **weekly scorecard** artifact here. Links to `/how-it-works`. |
+| 5b | **Exercise changes your mind, not just your body** (`--paper`) | Short, punchy: training as the lever for mood, stress tolerance, focus and confidence. The least-crowded message we have — most competitors sell aesthetics. Links to the Mind pillar. |
 | 6 | **Real sessions** (`--blue-deep`) | The 5 client videos, click-to-play, each with a specific caption. |
 | 7 | **Who it's for** (`--paper`) | Keep the 3 personas (Beginner / Momentum Seeker / Vulnerable) — they're good and specific — but re-skin with **real footage/photos** instead of SVG illustrations, and asymmetric cards. |
 | 8 | **Proof** (`--paper-2`) | Testimonials **with first names + context + ideally a photo**. If real ones aren't available yet, cut the section rather than ship generic quotes — fake-sounding praise is a major AI tell. |
@@ -276,6 +336,10 @@ The two newest pillars have no supporting articles. Cornerstone pieces to write
 3. **"Sleep is a training variable"** → Sleep cornerstone.
 4. **"How we change the plan when it isn't working"** → the method, told through anonymised
    real examples. This doubles as the `/how-it-works` page's spine.
+5. **"Live like an athlete: the five things professionals track that you don't"** → the core-idea
+   cornerstone. Strong share-ability, explains the whole brand in one article.
+6. **"Exercise is the mental-health intervention you're not using"** → Mind cornerstone. Big search
+   demand, and it's the message almost no fitness site leads with.
 
 ---
 
@@ -309,6 +373,11 @@ commit. Merge to `main` only when the owner approves the look.
 5. **ACE pages** — agree to leave them dark for now (§6)?
 6. **"Not-for-profit" framing** — keep it as supporting ethos under the adherence headline (assumed),
    or still front and centre?
+7. **Mind / mental health** — confirm it becomes a **6th tracked domain** (blueprint assumes yes,
+   per the core idea), rather than only an outcome of exercise. Note the boundary: we coach mood,
+   stress and confidence via training — we are **not** doing therapy, and refer out when clinical.
+8. **Weekly scorecard** — build it as a real artifact (graphic on the site + free download /
+   email-capture lead magnet)? Recommended: yes — it's what makes "professionally" believable.
 
 ---
 
