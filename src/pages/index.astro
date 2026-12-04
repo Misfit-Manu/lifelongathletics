@@ -1,948 +1,641 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+/* ───────────────────────── CONTENT ───────────────────────── */
+
+const ticker = ['Normal life', 'Athlete system', 'Train', 'Fuel', 'Gut', 'Sleep', 'Mind', "If it doesn't click, we change it"];
+
+// 01 — Why change is hard (value first: every card gives something to try tonight)
+const truths = [
+  {
+    k: '01', h: 'Your brain runs on autopilot.',
+    p: 'Around 40% of what you do each day is habit, not decision. "Trying harder" fades because you are fighting the autopilot instead of reprogramming it.',
+    src: 'Wood, Quinn & Kashy, 2002',
+    tip: 'Pick something you already do daily: chai, brushing your teeth. Attach one tiny new action to it. That is a cue.',
+  },
+  {
+    k: '02', h: 'Friction beats willpower.',
+    p: 'A small obstacle is enough to stop a habit before it starts. Willpower does not lose the fight. Your environment never let it begin.',
+    tip: 'Shoes by the door, water bottle on the desk. Make the right thing the easy thing.',
+  },
+  {
+    k: '03', h: 'Motivation is a wave, not a battery.',
+    p: 'It shows up, peaks and leaves, often within the first few weeks. A plan built on motivation collapses when the motivation does.',
+    tip: 'Write your bad-day version: "On my worst day I still do 10 minutes." That is the plan that survives.',
+  },
+  {
+    k: '04', h: 'You act like who you think you are.',
+    p: '"I\'m trying to get fit" and "I\'m someone who trains" lead to different choices. Every small rep is a vote for the new identity.',
+    tip: 'Don\'t chase a result this week. Chase proof: three small wins you can count.',
+  },
+];
+
+// 02 — Same life, athlete mode (an example day)
+const day = [
+  { t: '06:45', normal: 'Alarm. Phone. 20 minutes of scrolling in bed.',      athlete: 'Feet on the floor, water, daylight. Phone comes after.',         tag: 'Sleep' },
+  { t: '08:00', normal: 'Chai, then a sprint out the door.',                  athlete: 'While the chai brews: two minutes of mobility.',                 tag: 'Train' },
+  { t: '11:00', normal: 'Three hours glued to the chair.',                    athlete: 'Stand for every call. A five-minute walk every hour.',           tag: 'Train' },
+  { t: '13:30', normal: 'Lunch is whatever is nearby.',                       athlete: 'Protein first, then everything else. No calorie maths.',         tag: 'Fuel' },
+  { t: '18:30', normal: 'Commute home replaying every bad meeting.',          athlete: 'Five slow breaths before you walk through the door.',            tag: 'Mind' },
+  { t: '19:30', normal: '"I\'ll train when I feel like it."',                 athlete: 'Mon · Wed · Fri: 40 minutes of strength. Already in the calendar.', tag: 'Train' },
+  { t: '21:15', normal: 'Heavy late dinner. Bloated in bed.',                 athlete: 'Dinner two to three hours before bed. Your trigger foods, known.',  tag: 'Gut' },
+  { t: '23:30', normal: 'Wired and tired. One more episode.',                 athlete: 'Screens down at 10:30. Same lights-out every night.',            tag: 'Sleep' },
+  { t: 'SUN',   normal: 'Promise yourself Monday will be different.',         athlete: 'Five-minute review with your coach. The plan adjusts.',           tag: 'Coach' },
+];
+
+// 03 — The staff (pillars). x/y = position on the court diagram (%)
+const staff = [
+  { n: '01', pos: 'Head coach',         name: 'Behaviour',  title: 'Behaviour change', line: "If it doesn't click, we change it.",
+    what: 'Habit design, implementation intentions, environment tweaks and identity work. This is the system that makes the other five actually happen, especially in the weeks you do not feel like it.',
+    track: 'adherence · streaks · what broke and why', x: 50, y: 50 },
+  { n: '02', pos: 'Strength coach',     name: 'Train',      title: 'Pain-free strength', line: 'Move without pain. Then get strong.',
+    what: 'A corrective assessment first, then progressive strength training built around your joints, your history and your calendar.',
+    track: 'sessions · load · pain score', x: 50, y: 15 },
+  { n: '03', pos: 'Fuel coach',         name: 'Fuel',       title: 'Nutrition', line: 'Food you can actually keep eating.',
+    what: 'Protein first and friendly to an Indian kitchen. No meal plans you will abandon by Thursday.',
+    track: 'protein days · meals · energy', x: 84, y: 39 },
+  { n: '04', pos: 'Gut coach',          name: 'Gut',        title: 'Gut health', line: 'Digestion you stop thinking about.',
+    what: 'Fibre, hydration, meal timing and food triggers, sorted one at a time. We refer you to a doctor when something needs one.',
+    track: 'fibre · symptoms · regularity', x: 71, y: 81 },
+  { n: '05', pos: 'Recovery coach',     name: 'Sleep',      title: 'Sleep & recovery', line: 'The lever nobody trains.',
+    what: 'Wind-down routines, a consistent lights-out, and rest days that are actually rest. Everything else gets easier when this is fixed.',
+    track: 'hours · consistency · rest days', x: 29, y: 81 },
+  { n: '06', pos: 'Mind coach',         name: 'Mind',       title: 'Mental health', line: 'Train the body. Change the mind.',
+    what: 'Exercise used as a tool for mood, stress and focus, with weekly check-ins on how you feel, not just what you lift.',
+    track: 'mood · stress · focus', x: 16, y: 39 },
+];
+
+// 04 — The promise (illustrative plan history)
+const versions = [
+  { v: 'Plan v1', h: '6 AM gym, five days a week', why: 'Missed 3 of 3. Not laziness: late shifts.', state: 'dead', stamp: 'Scrapped' },
+  { v: 'Plan v2', h: 'Evening runs, four days a week', why: 'Knee flared up by week two.', state: 'dead', stamp: 'Scrapped' },
+  { v: 'Plan v3', h: '3 × 40-min strength after work + 2 walks', why: 'Week six: 4 of 4. Knee calm. Still going.', state: 'win', stamp: 'Sticking' },
+];
+
+// 05 — Athlete check (free tool)
+const questions = [
+  { k: 'TRAIN',  q: 'How many days did you train last week?', o: ['0', '1–2', '3+'] },
+  { k: 'FUEL',   q: 'Protein at most of your meals?',         o: ['Rarely', 'Sometimes', 'Mostly'] },
+  { k: 'GUT',    q: 'Bloating, acidity or irregularity?',     o: ['Most days', 'Sometimes', 'Rarely'] },
+  { k: 'SLEEP',  q: 'Sleep on a normal night?',               o: ['Under 6h', '6–7h', '7h+'] },
+  { k: 'MIND',   q: 'Stress lately?',                         o: ['Running me', 'Manageable', 'Under control'] },
+  { k: 'HABITS', q: 'Last time you stuck to a plan for 8+ weeks?', o: ['Never', 'Once', 'I usually do'] },
+];
+
+const clips = [1, 2, 3, 4, 5];
+
+const testimonials = [
+  { text: "I'd tried every programme online. Manu was the first coach who actually explained why each exercise was in my plan. After 3 months, my chronic back pain is gone — and I finally understand how to train.", name: 'Rohit S.', meta: 'Post-rehab · Chandigarh' },
+  { text: "Stuck at the same lifts for over a year. The periodisation programming broke through every plateau I had. Six months later I'm genuinely athletic — not just fit.", name: 'Aditya K.', meta: 'Performance coaching · Online' },
+  { text: "As someone who had never trained seriously, I was completely overwhelmed. Manu's education-first approach made everything click. Now I train confidently — I know exactly what I'm doing and why.", name: 'Priya M.', meta: 'Beginner coaching · Online' },
+];
+
+const startOptions = [
+  { k: 'TRAIN',  label: 'Training & pain-free movement' },
+  { k: 'FUEL',   label: 'Nutrition' },
+  { k: 'GUT',    label: 'Gut health' },
+  { k: 'SLEEP',  label: 'Sleep & recovery' },
+  { k: 'MIND',   label: 'Stress & mental health' },
+  { k: 'HABITS', label: 'Consistency — I always fall off' },
+  { k: 'UNSURE', label: 'Not sure yet' },
+];
 ---
 
-<Layout>
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-inner">
-    <div class="hero-text">
-      <h1>Become a<br/><em>Life<span id="typed-long"></span></em><br/>Athlete.</h1>
-      <p class="hero-sub">Helping adults enjoy exercise and build strength for life.</p>
-      <div class="hero-actions">
-        <a href="#apply" class="btn-primary" style="padding:18px 48px">Get a Free Consultation</a>
-        <span style="font-family:var(--font-display);font-weight:300;font-style:italic;font-size:clamp(1rem,2vw,1.2rem);color:var(--muted)">Your first step towards a stronger life.</span>
+<Layout
+  title="Lifelong Athletics — Change Is Hard. We Build the System."
+  description="Behaviour-change coaching that designs your normal life like an athlete's: training, nutrition, gut health, sleep and mind, tracked weekly and built with neuroscience. If it doesn't click, we change the plan, not you."
+>
+<div class="x" id="x">
+
+  <!-- ═════════ HERO ═════════ -->
+  <section class="x-hero">
+    <svg class="x-hero-track" viewBox="0 0 800 800" aria-hidden="true">
+      <rect x="40"  y="40"  width="720" height="720" rx="360" />
+      <rect x="90"  y="90"  width="620" height="620" rx="310" />
+      <rect x="140" y="140" width="520" height="520" rx="260" />
+      <rect x="190" y="190" width="420" height="420" rx="210" />
+    </svg>
+    <div class="x-wrap x-hero-grid">
+      <div class="x-hero-copy">
+        <p class="x-kicker"><span class="x-live"></span>Behaviour-change coaching · Online + Chandigarh</p>
+        <h1 class="x-h1"><span>Change</span><span>is <em>hard.</em></span></h1>
+        <p class="x-hero-sub">
+          You don't need more motivation. You need what athletes have: <b>a system built around their life.</b>
+          A coach, a plan, weekly tracking, recovery, and someone who rewrites the plan the moment it stops working.
+        </p>
+        <p class="x-tagline"><span>Normal life.</span> <b>Athlete system.</b></p>
+        <div class="x-ctas">
+          <a class="x-btn x-btn-w" href="#check">Get your athlete score <span aria-hidden="true">→</span></a>
+          <a class="x-btn x-btn-ghost" href="#mode">See what we do</a>
+        </div>
       </div>
+
+      <figure class="x-graph">
+        <div class="x-graph-head">
+          <span>Why most plans fail</span>
+          <span class="x-graph-key"><i class="k-m"></i>Motivation <i class="k-s"></i>System</span>
+        </div>
+        <svg viewBox="0 0 420 280" role="img" aria-label="Illustrative graph: motivation spikes in week one and crashes by week three, while a system climbs steadily to week twelve.">
+          <g class="g-grid"><line x1="30" y1="60" x2="400" y2="60"/><line x1="30" y1="110" x2="400" y2="110"/><line x1="30" y1="160" x2="400" y2="160"/><line x1="30" y1="210" x2="400" y2="210"/></g>
+          <g class="g-x"><text x="40" y="262">WK 1</text><text x="140" y="262">WK 4</text><text x="270" y="262">WK 8</text><text x="398" y="262" text-anchor="end">WK 12</text></g>
+          <path class="g-mot" pathLength="1" d="M40 70 C 60 28, 82 28, 100 60 S 128 190, 150 204 S 250 226, 398 228" />
+          <path class="g-sys" pathLength="1" d="M40 216 C 90 212, 112 186, 150 176 S 210 152, 240 140 S 300 102, 330 86 S 380 52, 398 44" />
+          <circle class="g-dot" cx="146" cy="202" r="7" />
+          <path class="g-arrow" d="M168 132 C 176 160, 166 180, 152 192" />
+          <text class="g-hand" x="128" y="122">most plans die here</text>
+          <circle class="g-end" cx="398" cy="44" r="7" />
+        </svg>
+        <figcaption>Illustrative. Motivation gets you started. A system keeps you going.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═════════ TICKER ═════════ -->
+  <div class="x-ticker" aria-hidden="true">
+    <div class="x-ticker-run">
+      {[0, 1].map(() => ticker.map((t) => <span>{t}<i>✦</i></span>))}
     </div>
   </div>
-</section>
 
-<!-- WHO IS THIS FOR -->
-<section id="who">
-  <div class="container">
-    <div class="who-header">
+  <!-- ═════════ 01 WHY CHANGE IS HARD ═════════ -->
+  <section class="x-sec x-why">
+    <div class="x-wrap">
+      <div class="x-head rv">
+        <p class="x-eye">01 / The real problem</p>
+        <h2 class="x-h2">It's not you.<br/><span class="c">It's your brain.</span></h2>
+        <p class="x-lead">
+          Most people who decide to change are back to old habits within weeks. That's not laziness.
+          Your brain is built to protect old patterns. Here's what's really going on, and something you can try tonight for each one.
+        </p>
+      </div>
+      <div class="x-truths">
+        {truths.map((t) => (
+          <article class="x-truth rv">
+            <span class="x-truth-n" aria-hidden="true">{t.k}</span>
+            <h3>{t.h}</h3>
+            <p>{t.p}</p>
+            {t.src && <p class="x-src">{t.src}</p>}
+            <div class="x-tonight">
+              <span>Try tonight</span>
+              <p>{t.tip}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 02 SAME LIFE, ATHLETE MODE ═════════ -->
+  <section class="x-sec x-mode" id="mode">
+    <div class="x-wrap">
+      <div class="x-mode-top">
+        <div class="rv">
+          <p class="x-eye x-eye-l">02 / What we actually do</p>
+          <h2 class="x-h2 x-h2-w">Same life.<br/><span class="cl">Athlete mode.</span></h2>
+          <p class="x-lead x-lead-w">
+            We don't hand you a new life. We redesign the one you have, with the same job, the same family and the same chai,
+            so athlete habits slot into gaps that already exist.
+          </p>
+        </div>
+        <div class="x-switch-box rv">
+          <button type="button" class="x-switch" id="modeSwitch" aria-pressed="false" aria-controls="day">
+            <span class="x-sw-off">Normal</span>
+            <span class="x-sw-on">Athlete</span>
+            <span class="x-knob" aria-hidden="true"></span>
+          </button>
+          <div class="x-score">
+            <span class="x-score-k">Athlete score</span>
+            <span class="x-score-v" id="modeScore">31</span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="x-day" id="day">
+        {day.map((d, i) => (
+          <li class="x-row" style={`--i:${i}`}>
+            <time>{d.t}</time>
+            <div class="x-cell">
+              <p class="x-normal">{d.normal}</p>
+              <div class="x-ath-w">
+                <div class="x-ath"><span class="x-tag">{d.tag}</span>{d.athlete}</div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="x-mode-foot"><b>Same job. Same family. Same chai.</b> Around 45 extra minutes a day, and nothing you love is taken away. <span>This is an example day. Yours gets designed around your schedule.</span></p>
+    </div>
+  </section>
+
+  <!-- ═════════ 03 THE STAFF ═════════ -->
+  <section class="x-sec x-staff" id="system">
+    <div class="x-wrap">
+      <div class="x-head rv">
+        <p class="x-eye">03 / The system</p>
+        <h2 class="x-h2">Pros have a whole staff.<br/><span class="c">Now you have one.</span></h2>
+        <p class="x-lead">
+          An athlete has a head coach, a strength coach, a nutritionist, a recovery plan and someone for the mental side.
+          You get one coach running all six playbooks, with behaviour change in the centre making sure it actually happens.
+          <b>Tap a player.</b>
+        </p>
+      </div>
+
+      <div class="x-staff-grid">
+        <div class="x-court rv" role="tablist" aria-label="The six parts of the system">
+          <svg class="x-court-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="4" y="4" width="92" height="92" rx="3" />
+            <line x1="4" y1="50" x2="96" y2="50" />
+            <circle cx="50" cy="50" r="15" />
+            <path d="M30 96 A 20 20 0 0 1 70 96" />
+            <path d="M30 4 A 20 20 0 0 0 70 4" />
+            {staff.slice(1).map((s, i) => (
+              <line class={`x-play ${i === 0 ? 'on' : ''}`} data-i={i + 1} x1="50" y1="50" x2={s.x} y2={s.y} />
+            ))}
+          </svg>
+          <span class="x-court-note" aria-hidden="true">the play: make it automatic</span>
+          {staff.map((s, i) => (
+            <button
+              type="button"
+              class={`x-tok ${i === 0 ? 'is-head' : ''}`}
+              role="tab"
+              id={`tok-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${i}`}
+              data-i={i}
+              style={`--x:${s.x}%;--y:${s.y}%`}
+            >
+              <span class="x-tok-n">{s.n}</span>
+              <span class="x-tok-k">{s.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="x-panels">
+          {staff.map((s, i) => (
+            <article class="x-panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tok-${i}`} data-i={i} hidden={i !== 0}>
+              <p class="x-pos"><span>#{s.n}</span> {s.pos}</p>
+              <h3>{s.title}</h3>
+              <p class="x-panel-line">{s.line}</p>
+              <p class="x-panel-what">{s.what}</p>
+              <div class="x-panel-track"><span>We track</span>{s.track}</div>
+            </article>
+          ))}
+          <p class="x-panel-hint">Every week, all six get checked in one five-minute review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 04 THE PROMISE ═════════ -->
+  <section class="x-sec x-promise">
+    <div class="x-wrap">
+      <div class="x-head rv">
+        <p class="x-eye x-eye-l">04 / The promise</p>
+        <h2 class="x-h2 x-h2-w">If it doesn't click,<br/><span class="t">we change it.</span></h2>
+        <p class="x-lead x-lead-w">
+          Most coaches hand you a plan and blame you when it fails. We treat a missed week as data.
+          The plan gets rewritten as many times as it takes, until it fits the life you actually have.
+        </p>
+      </div>
+      <div class="x-versions">
+        {versions.map((v) => (
+          <article class={`x-ver ${v.state} rv`}>
+            <div class="x-ver-top"><span class="x-v">{v.v}</span><span class="x-stamp">{v.stamp}</span></div>
+            <h3>{v.h}</h3>
+            <p>{v.why}</p>
+          </article>
+        ))}
+      </div>
+      <p class="x-note">Illustrative example. Every client's version history is different, and that's the point.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 05 ATHLETE CHECK ═════════ -->
+  <section class="x-sec x-check" id="check">
+    <div class="x-wrap x-check-grid">
       <div>
-        <p class="section-eyebrow">Who this is for</p>
-        <h2>Programs for each <span style="color:var(--white);font-style:normal">category.</span></h2>
-      </div>
-      <p class="section-body">Most fitness programs are built for one imaginary person. Lifelong Athletics starts with who you actually are — and builds a <span style="color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)">personalised coaching program</span> from there.</p>
-    </div>
-    <div style="text-align:center;margin-bottom:56px">
-      <p style="font-family:var(--font-display);font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:300;font-style:italic;color:var(--muted)">Identify who you are.</p>
-      <div style="width:40px;height:1px;background:var(--gold);margin:16px auto 0;opacity:0.6"></div>
-    </div>
-    <div class="persona-grid">
-      <div class="persona-card">
-        <div class="persona-visual">
-          <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="140" height="105">
-            <circle cx="80" cy="28" r="12" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-            <line x1="80" y1="40" x2="80" y2="72" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="50" x2="55" y2="62" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="50" x2="105" y2="62" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="72" x2="64" y2="95" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="72" x2="96" y2="95" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <text x="108" y="45" font-size="22" fill="#c9a84c" font-family="Georgia, serif" opacity="0.7">?</text>
-            <path d="M30 55 L20 48 M20 48 L26 48 M20 48 L20 54" stroke="rgba(201,168,76,0.35)" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M35 80 L25 88 M25 88 L31 89 M25 88 L25 82" stroke="rgba(201,168,76,0.35)" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M130 60 L140 53 M140 53 L134 53 M140 53 L140 59" stroke="rgba(201,168,76,0.35)" stroke-width="1.2" stroke-linecap="round"/>
-            <line x1="40" y1="100" x2="120" y2="100" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          </svg>
+        <div class="x-head rv">
+          <p class="x-eye">05 / Free · 60 seconds</p>
+          <h2 class="x-h2">How athletic is<br/><span class="c">your normal life?</span></h2>
+          <p class="x-lead">Six taps. You'll get a score and your weakest link, which is the first thing we'd fix.</p>
         </div>
-        <span class="persona-num">01</span>
-        <h3 class="persona-title">The Beginner</h3>
-        <p class="persona-label">Seeking direction</p>
-        <p class="persona-problem">You want to get fit but have no idea where to start.</p>
-        <p class="persona-promise">You leave knowing exactly what to do — and why. Fitness becomes a skill, not a guess.</p>
+        <form class="x-quiz" id="quiz" onsubmit="return false">
+          {questions.map((q, qi) => (
+            <fieldset class="x-q" data-k={q.k}>
+              <legend><span>{q.k}</span>{q.q}</legend>
+              <div class="x-opts">
+                {q.o.map((o, oi) => (
+                  <label class="x-opt">
+                    <input type="radio" name={`q${qi}`} value={oi} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </form>
       </div>
-      <div class="persona-card" style="transition-delay:0.15s">
-        <div class="persona-visual">
-          <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="140" height="105">
-            <circle cx="80" cy="18" r="12" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-            <line x1="80" y1="30" x2="80" y2="58" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="38" x2="58" y2="28" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="38" x2="102" y2="28" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="58" x2="62" y2="72" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="80" y1="58" x2="98" y2="72" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="28" y1="88" x2="100" y2="88" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" stroke-dasharray="5 3" stroke-linecap="round"/>
-            <text x="106" y="92" font-size="9" fill="rgba(201,168,76,0.45)" font-family="sans-serif">plateau</text>
-            <line x1="62" y1="72" x2="50" y2="88" stroke="rgba(201,168,76,0.25)" stroke-width="1" stroke-linecap="round"/>
-            <line x1="98" y1="72" x2="110" y2="88" stroke="rgba(201,168,76,0.25)" stroke-width="1" stroke-linecap="round"/>
-            <path d="M38 90 Q60 40 80 18" stroke="rgba(201,168,76,0.35)" stroke-width="1" stroke-dasharray="3 3" fill="none" stroke-linecap="round"/>
-            <circle cx="80" cy="8" r="3" fill="rgba(201,168,76,0.5)" stroke="#c9a84c" stroke-width="1"/>
-            <line x1="28" y1="100" x2="132" y2="100" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+
+      <aside class="x-result" aria-live="polite">
+        <p class="x-res-k">Your athlete score</p>
+        <div class="x-dial">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="d-bg" cx="60" cy="60" r="52" />
+            <circle class="d-fg" id="qRing" cx="60" cy="60" r="52" pathLength="100" />
           </svg>
+          <div class="x-dial-v"><span id="qScore">--</span><small>/100</small></div>
         </div>
-        <span class="persona-num">02</span>
-        <h3 class="persona-title">The Momentum Seeker</h3>
-        <p class="persona-label">Seeking better performance</p>
-        <p class="persona-problem">You already train, but you've hit a ceiling — and cookie-cutter plans aren't cutting it.</p>
-        <p class="persona-promise">You break the plateau with coaching for your next level — stronger, faster, more athletic.</p>
-      </div>
-      <div class="persona-card" style="transition-delay:0.3s">
-        <div class="persona-visual">
-          <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="140" height="105">
-            <circle cx="80" cy="26" r="12" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-            <path d="M80 38 Q76 55 78 68" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-            <line x1="79" y1="50" x2="60" y2="58" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="79" y1="52" x2="97" y2="44" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="78" y1="68" x2="66" y2="96" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="78" y1="68" x2="92" y2="96" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="95" cy="56" r="6" stroke="rgba(201,168,76,0.6)" stroke-width="1" fill="none"/>
-            <circle cx="95" cy="56" r="10" stroke="rgba(201,168,76,0.25)" stroke-width="0.8" fill="none"/>
-            <circle cx="95" cy="56" r="14" stroke="rgba(201,168,76,0.1)" stroke-width="0.6" fill="none"/>
-            <path d="M118 95 Q130 75 125 55" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round" fill="none" stroke-dasharray="4 3"/>
-            <path d="M125 55 L119 60 M125 55 L130 62" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="40" y1="100" x2="120" y2="100" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          </svg>
-        </div>
-        <span class="persona-num">03</span>
-        <h3 class="persona-title">The Vulnerable</h3>
-        <p class="persona-label">Seeking pain-free movement</p>
-        <p class="persona-problem">Back pain, stiff joints, post-physio fear — you want to move without making things worse.</p>
-        <p class="persona-promise">You rebuild from the ground up — stability, mobility, strength. From fragile to capable, for good.</p>
-      </div>
+        <ul class="x-bars">
+          {questions.map((q) => (
+            <li data-k={q.k}><span>{q.k}</span><i><b></b></i></li>
+          ))}
+        </ul>
+        <p class="x-res-msg" id="qMsg">Answer all six to reveal your weakest link.</p>
+        <a class="x-btn x-btn-t" id="qCta" href="#apply" hidden>Start there <span aria-hidden="true">→</span></a>
+        <a class="x-free" href="/blog">Not ready? Read the free playbook →</a>
+      </aside>
     </div>
-    <div class="trust-strip">
-      <div style="background:var(--surface2);padding:28px 32px">
-        <span style="display:block;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Any Age</span>
-        <span style="display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--white)">3 to 70+</span>
-      </div>
-      <div style="background:var(--surface2);padding:28px 32px">
-        <span style="display:block;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Any Goal</span>
-        <span style="display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--white)">Yours specifically.</span>
-      </div>
-      <div style="background:var(--surface2);padding:28px 32px">
-        <span style="display:block;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Any Condition</span>
-        <span style="display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--white)">We work around it.</span>
-      </div>
-      <div style="background:var(--surface2);padding:28px 32px;border-left:2px solid var(--gold)">
-        <span style="display:block;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Guaranteed</span>
-        <span style="display:block;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--white)">Transformation.</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVICES -->
-<section id="services" style="background:var(--surface);border-top:1px solid var(--border);padding:120px 60px;">
-  <div class="container">
-    <div style="margin-bottom:72px">
-      <p class="section-eyebrow">We don't just train you.</p>
-      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem)">We design your behavior for <em>longevity.</em></h2>
-    </div>
-    <div class="service-grid">
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><rect x="4" y="14" width="6" height="4" rx="1.5" fill="rgba(201,168,76,0.4)"/><rect x="22" y="14" width="6" height="4" rx="1.5" fill="rgba(201,168,76,0.4)"/><rect x="10" y="12" width="12" height="8" rx="2" fill="#c9a84c" opacity="0.8"/></svg>
-        <h4 class="service-title">Strength Training</h4>
-        <p class="service-body">Progressive overload, compound movements, and periodisation — building functional strength that carries into real life.</p>
+  <!-- ═════════ 06 GAME TAPE ═════════ -->
+  <section class="x-sec x-tape">
+    <div class="x-wrap">
+      <div class="x-head rv">
+        <p class="x-eye x-eye-l">06 / Game tape</p>
+        <h2 class="x-h2 x-h2-w">Real sessions.<br/><span class="cl">Real people.</span></h2>
       </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><circle cx="16" cy="16" r="7" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="3" fill="rgba(201,168,76,0.6)"/><line x1="16" y1="6" x2="16" y2="9" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="23" x2="16" y2="26" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="16" x2="9" y2="16" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/><line x1="23" y1="16" x2="26" y2="16" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h4 class="service-title">Hypertrophy</h4>
-        <p class="service-body">Science-backed muscle building — training volume, tension, and recovery managed precisely to maximise lean mass gains.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><path d="M8 20 Q12 10 16 14 Q20 18 24 8" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="24" cy="8" r="2.5" fill="rgba(201,168,76,0.6)"/></svg>
-        <h4 class="service-title">Endurance & Conditioning</h4>
-        <p class="service-body">Aerobic base building, energy system development, and cardiovascular conditioning — engineered for your specific output goals.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><path d="M16 24 L16 14" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14 L10 20" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14 L22 20" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="11" r="3" fill="rgba(201,168,76,0.6)"/><line x1="10" y1="24" x2="22" y2="24" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h4 class="service-title">Plyometrics & Power</h4>
-        <p class="service-body">Explosive force development, reactive strength, and sport-specific power — for athletes who need to move fast and land safely.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><path d="M10 22 Q10 10 16 10 Q22 10 22 22" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="8" y1="22" x2="24" y2="22" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="10" r="2.5" fill="rgba(201,168,76,0.5)"/></svg>
-        <h4 class="service-title">Posture Correction</h4>
-        <p class="service-body">Assessment-driven correction of postural imbalances — addressing the root cause rather than chasing symptoms. Built for desk workers and sedentary lifestyles.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><circle cx="20" cy="13" r="4" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="20" cy="13" r="7" stroke="rgba(201,168,76,0.25)" stroke-width="0.8" fill="none"/><path d="M8 24 Q10 18 16 18" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round" fill="none" stroke-dasharray="3 2"/><path d="M16 18 L20 17" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h4 class="service-title">Post-Rehab Coaching</h4>
-        <p class="service-body">The bridge between physiotherapy discharge and full training. Guided return-to-movement for post-injury clients — safe, progressive, and evidence-based.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><path d="M9 20 Q12 14 16 16 Q20 18 23 12" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="8" y1="24" x2="24" y2="24" stroke="rgba(201,168,76,0.3)" stroke-width="1" stroke-linecap="round"/><circle cx="9" cy="20" r="2" fill="rgba(201,168,76,0.4)"/><circle cx="16" cy="16" r="2" fill="rgba(201,168,76,0.6)"/><circle cx="23" cy="12" r="2" fill="#c9a84c"/></svg>
-        <h4 class="service-title">Mobility & Flexibility</h4>
-        <p class="service-body">Structured mobility work targeting the kinetic chain — restoring range of motion, reducing stiffness, and building the foundation for pain-free movement.</p>
-      </div>
-      <div class="service-card">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="margin-bottom:16px"><circle cx="16" cy="16" r="14" stroke="rgba(201,168,76,0.25)" stroke-width="1"/><circle cx="16" cy="12" r="4" stroke="#c9a84c" stroke-width="1.5" fill="none"/><path d="M10 26 Q10 20 16 20 Q22 20 22 26" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="16" y1="16" x2="16" y2="20" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h4 class="service-title">Weight Management</h4>
-        <p class="service-body">Fat loss and body recomposition done right — evidence-based nutrition principles paired with training that preserves muscle and supports long-term metabolic health.</p>
+      <div class="x-reel" tabindex="0" aria-label="Coaching clips, coming soon">
+        {clips.map((n) => (
+          <div class="x-clip">
+            <span class="x-clip-n">Tape {String(n).padStart(2, '0')}</span>
+            <span class="x-play-btn" aria-hidden="true"></span>
+            <span class="x-clip-soon">Dropping soon</span>
+          </div>
+        ))}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- METHOD -->
-<section id="method">
-  <div class="container">
-    <div style="text-align:center;max-width:680px;margin:0 auto 64px">
-      <p class="section-eyebrow">The methodology</p>
-      <h2>How we transform <em>you</em></h2>
-      <p class="section-body" style="margin:16px auto 0">Most trainers give you workouts. Lifelong Athletics gives you a system — built on exercise science, behavioral psychology, and movement mechanics.</p>
-    </div>
-    <div class="method-cards">
-      <div class="method-card">
-        <svg class="method-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="20" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <path d="M28 12 A16 16 0 1 1 12.5 36" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <path d="M10 32 L12.5 36 L16 33" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="28" cy="28" r="3" fill="rgba(201,168,76,0.6)"/>
-        </svg>
-        <div class="method-num">01</div>
-        <h3 class="method-card-title">Behavior Change</h3>
-        <p class="method-card-body">Sustainable habits beat willpower every time. We build routines that fit your life — using behavioral science frameworks proven to create lasting change.</p>
+  <!-- ═════════ 07 POST-MATCH ═════════ -->
+  <section class="x-sec x-quotes">
+    <div class="x-wrap">
+      <div class="x-head rv">
+        <p class="x-eye">07 / Post-match</p>
+        <h2 class="x-h2">What clients <span class="c">say.</span></h2>
       </div>
-      <div class="method-card">
-        <svg class="method-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="20" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <rect x="16" y="38" width="5" height="8" fill="rgba(201,168,76,0.3)" rx="1"/>
-          <rect x="23" y="32" width="5" height="14" fill="rgba(201,168,76,0.5)" rx="1"/>
-          <rect x="30" y="25" width="5" height="21" fill="rgba(201,168,76,0.75)" rx="1"/>
-          <rect x="37" y="18" width="5" height="28" fill="#c9a84c" rx="1"/>
-          <path d="M14 36 L22 18" stroke="rgba(201,168,76,0.4)" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/>
-        </svg>
-        <div class="method-num">02</div>
-        <h3 class="method-card-title">Physical Training</h3>
-        <p class="method-card-body">Safe. Effective. Built for your body. Load management, progressive overload, and movement science — no guesswork, no shortcuts, just results.</p>
-      </div>
-      <div class="method-card">
-        <svg class="method-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="20" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <path d="M18 28 Q23 18 28 22 Q33 26 38 16" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <circle cx="28" cy="14" r="3" fill="rgba(201,168,76,0.6)"/>
-          <line x1="20" y1="36" x2="36" y2="36" stroke="rgba(201,168,76,0.3)" stroke-width="1" stroke-linecap="round"/>
-          <line x1="20" y1="41" x2="32" y2="41" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-linecap="round"/>
-        </svg>
-        <div class="method-num">03</div>
-        <h3 class="method-card-title">Education</h3>
-        <p class="method-card-body">You don't just follow a plan — you understand it. Why this exercise, why this load, why this sequence. Fitness becomes a skill you own for life.</p>
+      <div class="x-quote-grid">
+        {testimonials.map((t) => (
+          <figure class="x-quote rv">
+            <blockquote>{t.text}</blockquote>
+            <figcaption><b>{t.name}</b><span>{t.meta}</span></figcaption>
+          </figure>
+        ))}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Pull quote -->
-<div style="border-top:1px solid var(--border);margin-top:40px;padding-top:40px;padding-bottom:10px;text-align:center">
-  <p style="font-family:var(--font-display);font-size:clamp(1rem,2vw,1.4rem);font-weight:300;font-style:italic;color:var(--muted);max-width:600px;margin:0 auto;line-height:1.4">
-    "A lifelong athlete isn't defined by medals. It's the person doing push-ups at 70, cycling at 75, swimming at 80 — someone who never stopped moving."
-  </p>
-  <p style="margin-top:12px;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)">The Lifelong Athletics standard</p>
+  <!-- ═════════ 08 COACH ═════════ -->
+  <section class="x-sec x-coach">
+    <div class="x-wrap x-coach-grid">
+      <div class="x-card rv" aria-label="Coach card: Manu Sehgal">
+        <div class="x-card-top"><span>Head coach</span><span>#01</span></div>
+        <div class="x-card-mono" aria-hidden="true">MS</div>
+        <p class="x-card-name">Manu Sehgal</p>
+        <p class="x-card-role">Strength &amp; behaviour coach</p>
+        <dl class="x-card-stats">
+          <div><dt>ACE-CPT</dt><dd>Personal trainer</dd></div>
+          <div><dt>NASM-CES</dt><dd>Corrective exercise</dd></div>
+          <div><dt>CSCS</dt><dd>In progress</dd></div>
+          <div><dt>Base</dt><dd>Chandigarh · Online</dd></div>
+        </dl>
+      </div>
+      <div class="rv">
+        <p class="x-eye">08 / Your coach</p>
+        <h2 class="x-h2">I coach the whole person.<br/><span class="c">Not just the workout.</span></h2>
+        <p class="x-lead">
+          There are thousands of personal trainers. Very few look at the full picture: how joints load under stress,
+          why your nervous system resists change, and what it actually takes to build a body that lasts a lifetime.
+        </p>
+        <blockquote class="x-coach-quote">"Fitness isn't a phase you go through. It's a skill you build for every decade of your life."<cite>Manu</cite></blockquote>
+        <ul class="x-checks">
+          <li>Whole kinetic-chain assessment. Your knee pain might start at your hip.</li>
+          <li>Rebuilding with Milo rehab &amp; load-management frameworks</li>
+          <li>Evidence first. No fads, no broscience.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 09 APPLY ═════════ -->
+  <section class="x-sec x-apply" id="apply">
+    <div class="x-wrap x-apply-grid">
+      <div class="rv">
+        <p class="x-eye x-eye-l">09 / Apply</p>
+        <h2 class="x-h2 x-h2-w">Your pre-season<br/><span class="t">starts Monday.</span></h2>
+        <p class="x-lead x-lead-w">Limited spots, because every plan gets built and rewritten by hand.</p>
+        <ol class="x-steps">
+          <li><b>1</b><span>You apply. It takes 2 minutes.</span></li>
+          <li><b>2</b><span>We talk on WhatsApp or a call.</span></li>
+          <li><b>3</b><span>Week one of your system starts.</span></li>
+        </ol>
+      </div>
+
+      <div class="x-form-card rv">
+        <form id="applyForm" class="x-form" action="https://formsubmit.co/ajax/manusehgal1995@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="🏋️ New Lifelong Athletics Application"/>
+          <input type="hidden" name="_template" value="table"/>
+          <input type="hidden" name="_captcha" value="false"/>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+          <div class="form-field">
+            <label for="f-name">Name</label>
+            <input id="f-name" type="text" name="Name" placeholder="Arjun Sharma" required/>
+          </div>
+          <div class="form-field">
+            <label for="f-phone">Phone / WhatsApp</label>
+            <input id="f-phone" type="tel" name="Phone" placeholder="+91 98765 43210" required/>
+          </div>
+          <div class="form-field full">
+            <label for="f-start">Where should we start?</label>
+            <select id="f-start" name="Starting point" required>
+              <option value="" disabled selected>Pick one</option>
+              {startOptions.map((o) => <option value={o.label} data-k={o.k}>{o.label}</option>)}
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="f-challenge">Biggest challenge</label>
+            <textarea id="f-challenge" name="Biggest Challenge" placeholder="Be as specific as you can: work hours, injuries, what you've tried before."></textarea>
+          </div>
+          <input type="hidden" name="Athlete score" id="f-score" value=""/>
+          <div class="form-submit full">
+            <button type="submit" class="btn-full">Apply for coaching →</button>
+            <p id="applyFormStatus" class="x-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:64px">
-      <p class="section-eyebrow">Results</p>
-      <h2>What clients <em>say.</em></h2>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div>
-          <div class="testimonial-quote">"</div>
-          <p class="testimonial-text">I'd tried every programme online. Manu was the first coach who actually explained why each exercise was in my plan. After 3 months, my chronic back pain is gone — and I finally understand how to train.</p>
-        </div>
-        <div class="testimonial-author">
-          <span class="testimonial-name">Rohit S.</span>
-          <span class="testimonial-meta">Post-rehab · Chandigarh</span>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div>
-          <div class="testimonial-quote">"</div>
-          <p class="testimonial-text">Stuck at the same lifts for over a year. The periodisation programming broke through every plateau I had. Six months later I'm genuinely athletic — not just fit.</p>
-        </div>
-        <div class="testimonial-author">
-          <span class="testimonial-name">Aditya K.</span>
-          <span class="testimonial-meta">Performance coaching · Online</span>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div>
-          <div class="testimonial-quote">"</div>
-          <p class="testimonial-text">As someone who had never trained seriously, I was completely overwhelmed. Manu's education-first approach made everything click. Now I train confidently — I know exactly what I'm doing and why.</p>
-        </div>
-        <div class="testimonial-author">
-          <span class="testimonial-name">Priya M.</span>
-          <span class="testimonial-meta">Beginner coaching · Online</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div style="max-width:700px;margin-bottom:72px">
-      <p class="section-eyebrow">The coach</p>
-      <h2>Not just a trainer.<br/>A <em>certified expert</em><br/>in how your body moves.</h2>
-      <p class="section-body" style="margin-top:24px">There are thousands of personal trainers. Very few understand the full picture — from how joints load under stress, to why your nervous system resists change, to what it actually takes to build a body that lasts a lifetime.</p>
-    </div>
-
-    <div class="about-layout">
-      <div>
-        <div class="about-credentials">
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            ACE Certified Personal Trainer — Certified in Exercise Science by American Council on Exercise
-            <span class="cred-badge">ACE-CPT</span>
-          </div>
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            NASM Corrective Exercise Specialist — fixing movement at the root
-            <span class="cred-badge">NASM-CES</span>
-          </div>
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            Strength and Conditioning Coach (ongoing)
-            <span class="cred-badge">CSCS</span>
-          </div>
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            Deep expertise in the human kinetic chain — how every joint affects every other
-          </div>
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            Trained in Rebuilding Milo rehab &amp; load management frameworks
-          </div>
-          <div class="cred-item">
-            <div class="cred-dot"></div>
-            Based in Chandigarh · Online coaching available
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="about-quote">"Fitness isn't a phase you go through. It's a skill you build — for every decade of your life."<em>— Manu, Founder</em></p>
-      </div>
-    </div>
-
-    <div class="differentiator-grid">
-      <div class="diff-item">
-        <svg class="diff-icon" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="16" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <path d="M10 22 Q14 12 18 16 Q22 20 26 10" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <circle cx="26" cy="9" r="2.5" fill="rgba(201,168,76,0.7)"/>
-        </svg>
-        <h4 class="diff-title">Full kinetic chain understanding</h4>
-        <p class="diff-body">Your knee pain might start at your hip. Your shoulder injury might begin at your thoracic spine. We assess the whole chain — not just the symptom.</p>
-      </div>
-      <div class="diff-item" style="transition-delay:0.1s">
-        <svg class="diff-icon" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="16" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <rect x="10" y="22" width="3" height="6" fill="rgba(201,168,76,0.3)" rx="1"/>
-          <rect x="15" y="18" width="3" height="10" fill="rgba(201,168,76,0.5)" rx="1"/>
-          <rect x="20" y="13" width="3" height="15" fill="rgba(201,168,76,0.75)" rx="1"/>
-          <rect x="25" y="8" width="3" height="20" fill="#c9a84c" rx="1"/>
-        </svg>
-        <h4 class="diff-title">Science-backed, evidence-first</h4>
-        <p class="diff-body">No fads. No broscience. Every program is built on peer-reviewed exercise science and tested corrective frameworks — not gym folklore.</p>
-      </div>
-      <div class="diff-item" style="transition-delay:0.2s">
-        <svg class="diff-icon" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="16" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <path d="M18 10 A8 8 0 1 1 10.5 22" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <path d="M8 19 L10.5 22 L13 20" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="18" cy="18" r="2" fill="rgba(201,168,76,0.6)"/>
-        </svg>
-        <h4 class="diff-title">Behavior change built in</h4>
-        <p class="diff-body">We don't hand you a program and wish you luck. Habit science, accountability structures, and lifestyle design are part of every coaching engagement.</p>
-      </div>
-      <div class="diff-item" style="transition-delay:0.3s">
-        <svg class="diff-icon" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="16" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <circle cx="18" cy="14" r="5" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-          <path d="M10 28 Q10 22 18 22 Q26 22 26 28" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-        </svg>
-        <h4 class="diff-title">Personalised to your body</h4>
-        <p class="diff-body">No cookie-cutter programs. Every client gets an assessment, a corrective strategy, and a progressive plan built specifically for their movement profile and goals.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- APPLY -->
-<section id="apply">
-  <div class="cta-wrap">
-    <div class="cta-divider"></div>
-    <p class="section-eyebrow">Apply for coaching</p>
-    <h2>Ready to become a<br/><em>Lifelong Athlete?</em></h2>
-    <p class="section-body" style="margin:20px auto 0;text-align:center">Coaching spots are limited. Tell me a little about yourself and I'll get back to you within 24 hours.</p>
-    <form id="applyForm" class="apply-form" action="https://formsubmit.co/ajax/manusehgal1995@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="🏋️ New Lifelong Athletics Application"/>
-      <input type="hidden" name="_template" value="table"/>
-      <input type="hidden" name="_captcha" value="false"/>
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
-      <div class="form-field">
-        <label>Your name</label>
-        <input type="text" name="Name" placeholder="Arjun Sharma" required/>
-      </div>
-      <div class="form-field">
-        <label>Phone / WhatsApp</label>
-        <input type="tel" name="Phone" placeholder="+91 98765 43210" required/>
-      </div>
-      <div class="form-field full">
-        <label>Who are you?</label>
-        <select name="Persona" required>
-          <option value="" disabled selected>Select your situation</option>
-          <option>The Beginner — I need direction and education</option>
-          <option>The Momentum Seeker — I want to break plateaus and train for performance</option>
-          <option>The Vulnerable — I need pain-free movement</option>
-        </select>
-      </div>
-      <div class="form-field full">
-        <label>Tell me your biggest challenge right now</label>
-        <textarea name="Biggest Challenge" placeholder="Be as specific as you can — this helps me understand if and how I can help you."></textarea>
-      </div>
-      <p id="applyFormStatus" style="font-size:0.8rem;color:var(--muted);margin-top:8px;min-height:1.2em" aria-live="polite"></p>
-      <div class="form-submit">
-        <button type="submit" class="btn-full">Submit Application →</button>
-      </div>
-    </form>
-  </div>
-</section>
-
 <script>
-  // Intersection observer for scroll reveals
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.15 });
+  const root = document.getElementById('x') as HTMLElement;
+  root.classList.add('x-js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.stat-item, .persona-card, .pillar, .diff-item, .service-card').forEach(el => {
-    observer.observe(el);
-  });
+  // ── Scroll reveal ──
+  const rv = root.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach((el) => io.observe(el));
+  } else {
+    rv.forEach((el) => el.classList.add('in'));
+  }
 
-  // Typing animation for "long" (no cursor)
-  (function() {
-    const text = 'long';
-    const el = document.getElementById('typed-long');
-    if (!el) return;
-    let i = 0;
-    function type() {
-      if (i < text.length) {
-        el.textContent += text[i];
-        i++;
-        setTimeout(type, 220);
-      }
-    }
-    // Start typing after the fadeUp animation finishes (1.4s)
-    setTimeout(type, 1400);
-  })();
+  // ── Count-up helper ──
+  function countTo(el: HTMLElement, to: number) {
+    const from = parseInt(el.textContent || '0', 10) || 0;
+    if (reduce) { el.textContent = String(to); return; }
+    const t0 = performance.now(), dur = 700;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 
-  // ─── HERO ART: Heartbeat Trace ─────────────────────────
-  // Slow athletic ECG waveform scrolling across the canvas in gold on void.
-  (function() {
-    const canvas = document.getElementById('hero-art');
-    if (!canvas) return;
-    if (canvas.offsetParent === null) return; // mobile (hidden)
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // ─── Tunables ───
-    const HEART_RATE_BPM = 24;        // half speed — deep meditative pulse
-    const SWEEP_SECONDS  = 9.2;       // seconds for a beat to traverse the canvas (half speed)
-    const WAVE_AMP_FRAC  = 0.30;      // R-spike height as fraction of canvas height
-    const SEGMENTS       = 240;       // resolution of the redrawn wave each frame
-    const GRID_CELL      = 22;        // px per ECG grid cell
-    const GRID_ALPHA     = 0.035;     // grid line opacity
-
-    let W = 0, H = 0, DPR = 1;
-    let running = false;
-    let rafId = null;
-    let startMs = 0;
-
-    function resize() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      W = Math.max(1, Math.round(rect.width));
-      H = Math.max(1, Math.round(rect.height));
-      canvas.width = W * DPR;
-      canvas.height = H * DPR;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-
-    // ECG waveform value at phase t (0 → 1 = one heartbeat).
-    // Returns -0.25 to +1.0 (R-spike peaks at 1).
-    function ecg(t) {
-      t = ((t % 1) + 1) % 1;
-      // P wave — atrial depolarization (small bump)
-      if (t < 0.10)         return Math.sin(t * Math.PI / 0.10) * 0.14;
-      // PR segment — flat
-      if (t < 0.16)         return 0;
-      // Q wave — small downward
-      if (t < 0.18) { const u = (t - 0.16) / 0.02; return -0.10 * u; }
-      // R spike — sharp upward
-      if (t < 0.21) { const u = (t - 0.18) / 0.03; return -0.10 + u * 1.10; }
-      // R fall + S dip — sharp down past baseline
-      if (t < 0.24) { const u = (t - 0.21) / 0.03; return 1.00 - u * 1.22; }
-      // S recovery to baseline
-      if (t < 0.27) { const u = (t - 0.24) / 0.03; return -0.22 + u * 0.22; }
-      // ST segment — flat
-      if (t < 0.40)         return 0;
-      // T wave — rounded bump (ventricular repolarization)
-      if (t < 0.58) { const u = (t - 0.40) / 0.18; return Math.sin(u * Math.PI) * 0.22; }
-      // Long resting baseline
-      return 0;
-    }
-
-    function drawGrid() {
-      ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(201, 168, 76, ' + GRID_ALPHA + ')';
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += GRID_CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-      for (let y = 0; y <= H; y += GRID_CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-      ctx.stroke();
-
-      // Heavier lines every 5 cells (classic ECG paper)
-      ctx.lineWidth = 0.7;
-      ctx.strokeStyle = 'rgba(201, 168, 76, ' + (GRID_ALPHA * 1.9) + ')';
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += GRID_CELL * 5) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-      for (let y = 0; y <= H; y += GRID_CELL * 5) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-      ctx.stroke();
-    }
-
-    function frame(now) {
-      if (!running) return;
-      if (!startMs) startMs = now;
-      const t = (now - startMs) / 1000;
-
-      // 1. Void + grid
-      ctx.fillStyle = '#080808';
-      ctx.fillRect(0, 0, W, H);
-      drawGrid();
-
-      // 2. Redraw the wave — segment by segment, gradient alpha (newer = brighter)
-      const cyclesPerSec = HEART_RATE_BPM / 60;
-      const phaseNow = t * cyclesPerSec;
-      const cyclesPerScreen = SWEEP_SECONDS * cyclesPerSec; // wave-cycles visible across W
-
-      const baseY = H * 0.55;       // baseline slightly below midline (looks better balanced)
-      const amp   = H * WAVE_AMP_FRAC;
-
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      let prevX = 0;
-      let prevY = baseY - ecg(phaseNow - cyclesPerScreen) * amp;
-
-      for (let i = 1; i <= SEGMENTS; i++) {
-        const frac = i / SEGMENTS;          // 0 (oldest, left) → 1 (newest, right)
-        const xPx = frac * W;
-        const phase = phaseNow - (1 - frac) * cyclesPerScreen;
-        const yPx = baseY - ecg(phase) * amp;
-
-        // Brightness gradient: linear from dim (old) to bright (new), with stronger curve near the head
-        const ageWeight = Math.pow(frac, 1.5); // newer points get disproportionate brightness
-        const alpha = 0.04 + ageWeight * 0.82;
-
-        // Color shift: deep amber → brand gold → bright gold as we approach the leading edge
-        let r, g, b;
-        if (ageWeight < 0.55) {
-          const k = ageWeight / 0.55;
-          r = 109 + (201 - 109) * k;
-          g = 85  + (168 - 85)  * k;
-          b = 36  + (76  - 36)  * k;
-        } else {
-          const k = (ageWeight - 0.55) / 0.45;
-          r = 201 + (245 - 201) * k;
-          g = 168 + (214 - 168) * k;
-          b = 76  + (132 - 76)  * k;
-        }
-
-        ctx.strokeStyle = 'rgba(' + (r|0) + ',' + (g|0) + ',' + (b|0) + ',' + alpha.toFixed(3) + ')';
-        ctx.lineWidth = 1.2 + ageWeight * 0.9;
-
-        ctx.beginPath();
-        ctx.moveTo(prevX, prevY);
-        ctx.lineTo(xPx, yPx);
-        ctx.stroke();
-
-        prevX = xPx;
-        prevY = yPx;
-      }
-
-      // 3. Bright leading-edge dot + radial halo at the rightmost point (writing head)
-      const yHead = baseY - ecg(phaseNow) * amp;
-      const xHead = W - 1;
-
-      const grd = ctx.createRadialGradient(xHead, yHead, 0, xHead, yHead, 22);
-      grd.addColorStop(0,    'rgba(245, 214, 132, 0.85)');
-      grd.addColorStop(0.4,  'rgba(201, 168, 76, 0.35)');
-      grd.addColorStop(1,    'rgba(201, 168, 76, 0)');
-      ctx.fillStyle = grd;
-      ctx.beginPath();
-      ctx.arc(xHead, yHead, 22, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(245, 214, 132, 1)';
-      ctx.beginPath();
-      ctx.arc(xHead, yHead, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      rafId = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      if (running) return;
-      running = true;
-      startMs = 0;
-      rafId = requestAnimationFrame(frame);
-    }
-    function stop() {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-
-    resize();
-
-    // Reduced motion → static snapshot
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mqReduced.matches) {
-      startMs = performance.now() - 1200;
-      frame(performance.now());
-      stop();
-      return;
-    }
-
-    start();
-
+  // ── 02 Athlete mode switch ──
+  (function () {
+    const sec = root.querySelector('.x-mode') as HTMLElement;
+    const sw = document.getElementById('modeSwitch') as HTMLButtonElement;
+    const score = document.getElementById('modeScore') as HTMLElement;
+    if (!sec || !sw) return;
+    let touched = false;
+    const set = (on: boolean) => {
+      sec.classList.toggle('on', on);
+      sw.setAttribute('aria-pressed', String(on));
+      countTo(score, on ? 84 : 31);
+    };
+    sw.addEventListener('click', () => { touched = true; set(!sec.classList.contains('on')); });
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) start();
-          else stop();
+      const io = new IntersectionObserver((es) => {
+        if (es[0].isIntersecting) {
+          io.disconnect();
+          setTimeout(() => { if (!touched) set(true); }, 1400);
         }
-      }, { threshold: 0 });
-      io.observe(canvas);
+      }, { threshold: 0.35 });
+      io.observe(root.querySelector('.x-day') as Element);
     }
-
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const wasRunning = running;
-        stop();
-        resize();
-        if (wasRunning) start();
-      }, 180);
-    });
   })();
 
-  // (Old Kinetic Chain code lived here — see git history commit b8350c7 to revert)
-  /* DEAD-CODE-BEGIN
-    const _KC_NODES = [
-      { x: 0.50, y: 0.08 }, // 0  crown
-      { x: 0.50, y: 0.17 }, // 1  cervical (base of skull)
-      { x: 0.50, y: 0.27 }, // 2  thoracic
-      { x: 0.50, y: 0.38 }, // 3  lumbar
-      { x: 0.50, y: 0.50 }, // 4  pelvis (sacrum)
-      { x: 0.43, y: 0.55 }, // 5  left hip
-      { x: 0.57, y: 0.55 }, // 6  right hip
-      { x: 0.41, y: 0.72 }, // 7  left knee
-      { x: 0.59, y: 0.72 }, // 8  right knee
-      { x: 0.42, y: 0.90 }, // 9  left ankle
-      { x: 0.58, y: 0.90 }, // 10 right ankle
-    ];
+  // ── 03 Court tabs ──
+  (function () {
+    const toks = Array.from(root.querySelectorAll<HTMLButtonElement>('.x-tok'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.x-panel'));
+    const plays = Array.from(root.querySelectorAll<SVGLineElement>('.x-play'));
+    const select = (i: number, focus = false) => {
+      toks.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+      plays.forEach((l) => l.classList.toggle('on', i === 0 || l.dataset.i === String(i)));
+      if (focus) toks[i].focus();
+    };
+    toks.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % toks.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + toks.length) % toks.length, true); }
+      });
+    });
+    select(0);
+  })();
 
-    // The kinetic chain — paths the pulse rises through, ground → crown.
-    const PATHS = [
-      [9, 7, 5, 4, 3, 2, 1, 0],   // left ankle → crown
-      [10, 8, 6, 4, 3, 2, 1, 0],  // right ankle → crown
-    ];
-
-    // Connecting edges (faint always-on skeleton, so the body is implied).
-    const EDGES = [
-      [9, 7], [7, 5], [5, 4],         // left leg
-      [10, 8], [8, 6], [6, 4],        // right leg
-      [4, 3], [3, 2], [2, 1], [1, 0]  // spine → crown
-    ];
-
-    let W = 0, H = 0, DPR = 1;
-    let pulses = [];
-    let lastSpawn = 0;
-    let nextSpawnInterval = 600;
-    let running = false;
-    let rafId = null;
-
-    // Seeded RNG so spawn pattern is consistent per session (not deterministic across reloads)
-    let rngSeed = (Date.now() & 0xffff) || 1;
-    function rand() { rngSeed = (rngSeed * 16807) % 2147483647; return rngSeed / 2147483647; }
-
-    function resize() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      W = Math.max(1, Math.round(rect.width));
-      H = Math.max(1, Math.round(rect.height));
-      canvas.width = W * DPR;
-      canvas.height = H * DPR;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-
-    function spawnPulse(now) {
-      // 38% left, 38% right, 24% bilateral (both legs slightly offset)
-      const r = rand();
-      const duration = 4800 + rand() * 1800; // 4.8 - 6.6 seconds per traverse (slow, coached)
-      if (r < 0.38) {
-        pulses.push({ pathIdx: 0, startTime: now, duration: duration });
-      } else if (r < 0.76) {
-        pulses.push({ pathIdx: 1, startTime: now, duration: duration });
+  // ── 05 Athlete check ──
+  (function () {
+    const quiz = document.getElementById('quiz') as HTMLFormElement;
+    if (!quiz) return;
+    const sets = Array.from(quiz.querySelectorAll<HTMLFieldSetElement>('.x-q'));
+    const ring = document.getElementById('qRing') as unknown as SVGCircleElement;
+    const scoreEl = document.getElementById('qScore') as HTMLElement;
+    const msg = document.getElementById('qMsg') as HTMLElement;
+    const cta = document.getElementById('qCta') as HTMLAnchorElement;
+    const select = document.getElementById('f-start') as HTMLSelectElement;
+    const scoreField = document.getElementById('f-score') as HTMLInputElement;
+    const copy: Record<string, [string, string]> = {
+      TRAIN:  ['Training', "We'd start with two short, pain-free sessions a week, built to be impossible to skip."],
+      FUEL:   ['Nutrition', "We'd start with one change: protein at two meals a day. Nothing else yet."],
+      GUT:    ['Gut health', "We'd start by finding your triggers and fixing meal timing before touching anything else."],
+      SLEEP:  ['Sleep', 'Fix this first and training, food and mood all get easier. We would start with a fixed lights-out.'],
+      MIND:   ['Stress', "We'd use training as the tool: short sessions that leave you calmer, not wrecked."],
+      HABITS: ['Consistency', "Good news: that's exactly what we're built for. We'd make the plan small enough that you never miss it."],
+    };
+    let weakest = '';
+    quiz.addEventListener('change', () => {
+      let total = 0, answered = 0, low = 3;
+      weakest = '';
+      sets.forEach((fs) => {
+        const k = fs.dataset.k as string;
+        const c = fs.querySelector<HTMLInputElement>('input:checked');
+        const bar = root.querySelector<HTMLElement>(`.x-bars li[data-k="${k}"] b`);
+        if (c) {
+          const v = parseInt(c.value, 10);
+          total += v; answered++;
+          if (bar) bar.style.width = `${Math.max(8, (v / 2) * 100)}%`;
+          fs.classList.add('done');
+          if (v < low) { low = v; weakest = k; }
+        }
+      });
+      const pct = Math.round((total / (sets.length * 2)) * 100);
+      ring.style.strokeDashoffset = String(100 - (answered ? pct : 0));
+      countTo(scoreEl, answered ? pct : 0);
+      if (answered === sets.length) {
+        const [name, text] = copy[weakest] || copy.HABITS;
+        msg.innerHTML = `<b>Weakest link: ${name}.</b> ${text}`;
+        cta.hidden = false;
+        cta.firstChild!.textContent = `Fix my ${name.toLowerCase()} first `;
+        scoreField.value = `${pct}/100 · weakest: ${name}`;
       } else {
-        const offset = (rand() - 0.5) * 240; // ms — slight lead/lag between legs
-        pulses.push({ pathIdx: 0, startTime: now, duration: duration });
-        pulses.push({ pathIdx: 1, startTime: now + offset, duration: duration });
+        msg.textContent = `${sets.length - answered} to go…`;
       }
-    }
-
-    function computePositions(now) {
-      // Slow breathing motion — ~4-5 second cycle, ~1.5px amplitude
-      const phase = now * 0.0016;
-      const out = new Array(NODES.length);
-      for (let i = 0; i < NODES.length; i++) {
-        const n = NODES[i];
-        const ph = phase + i * 0.18;
-        out[i] = {
-          x: n.x * W + Math.sin(ph) * 1.6,
-          y: n.y * H + Math.cos(ph * 0.65) * 1.0
-        };
-      }
-      return out;
-    }
-
-    function drawFrame(now) {
-      // Clear to pure void each frame — trails are drawn explicitly along paths
-      ctx.fillStyle = '#080808';
-      ctx.fillRect(0, 0, W, H);
-
-      const positions = computePositions(now);
-
-      // 1. Faint always-on skeleton (the body's structure, implied not drawn)
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 0.8;
-      ctx.strokeStyle = 'rgba(201, 168, 76, 0.055)';
-      for (const e of EDGES) {
-        const a = positions[e[0]], b = positions[e[1]];
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-
-      // 2. Spawn new pulses on cadence
-      if (now - lastSpawn > nextSpawnInterval) {
-        spawnPulse(now);
-        lastSpawn = now;
-        nextSpawnInterval = 2200 + rand() * 2400; // 2.2 - 4.6 seconds between spawns
-      }
-
-      // 3. Render each active pulse along its chain
-      const stillAlive = [];
-      for (const pulse of pulses) {
-        const elapsed = now - pulse.startTime;
-        if (elapsed < 0) { stillAlive.push(pulse); continue; }
-        const p = elapsed / pulse.duration;
-        const tailFade = (elapsed - pulse.duration) / 800; // 800ms tail after completion
-        if (tailFade > 1) continue;
-        const overallFade = tailFade > 0 ? Math.max(0, 1 - tailFade) : 1;
-
-        const path = PATHS[pulse.pathIdx];
-        const totalSegs = path.length - 1;
-        const clampedP = Math.min(1, p);
-        const headPos = clampedP * totalSegs;
-        const headIdx = Math.min(totalSegs - 1, Math.floor(headPos));
-        const segProgress = headPos - headIdx;
-
-        const segFrom = positions[path[headIdx]];
-        const segTo   = positions[path[headIdx + 1]];
-        const headX = segFrom.x + (segTo.x - segFrom.x) * segProgress;
-        const headY = segFrom.y + (segTo.y - segFrom.y) * segProgress;
-
-        // 3a. Trail — completed segments fade with distance from head
-        ctx.lineCap = 'round';
-        for (let i = 0; i < headIdx; i++) {
-          const distFromHead = headIdx - i;
-          const a = Math.max(0, 0.55 - distFromHead * 0.085) * overallFade;
-          if (a < 0.01) continue;
-          ctx.lineWidth = 1.7;
-          ctx.strokeStyle = 'rgba(201, 168, 76, ' + a.toFixed(3) + ')';
-          const f = positions[path[i]], t = positions[path[i + 1]];
-          ctx.beginPath();
-          ctx.moveTo(f.x, f.y);
-          ctx.lineTo(t.x, t.y);
-          ctx.stroke();
-        }
-
-        // 3b. Current segment — the brightest, with the pulse's leading edge
-        if (p < 1) {
-          ctx.strokeStyle = 'rgba(245, 214, 132, ' + (0.85 * overallFade).toFixed(3) + ')';
-          ctx.lineWidth = 2.1;
-          ctx.beginPath();
-          ctx.moveTo(segFrom.x, segFrom.y);
-          ctx.lineTo(headX, headY);
-          ctx.stroke();
-
-          // 3c. Glowing head — radial gradient halo
-          const grd = ctx.createRadialGradient(headX, headY, 0, headX, headY, 16);
-          grd.addColorStop(0,    'rgba(245, 214, 132, ' + (0.95 * overallFade).toFixed(3) + ')');
-          grd.addColorStop(0.35, 'rgba(201, 168, 76, '  + (0.45 * overallFade).toFixed(3) + ')');
-          grd.addColorStop(1,    'rgba(201, 168, 76, 0)');
-          ctx.fillStyle = grd;
-          ctx.beginPath();
-          ctx.arc(headX, headY, 16, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // 3d. Pulse has arrived at crown — final luminous flare
-          const crown = positions[path[totalSegs]];
-          const grd = ctx.createRadialGradient(crown.x, crown.y, 0, crown.x, crown.y, 26);
-          grd.addColorStop(0,   'rgba(245, 214, 132, ' + (0.85 * overallFade).toFixed(3) + ')');
-          grd.addColorStop(0.5, 'rgba(201, 168, 76, '  + (0.30 * overallFade).toFixed(3) + ')');
-          grd.addColorStop(1,   'rgba(201, 168, 76, 0)');
-          ctx.fillStyle = grd;
-          ctx.beginPath();
-          ctx.arc(crown.x, crown.y, 26, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        stillAlive.push(pulse);
-      }
-      pulses = stillAlive;
-
-      // 4. Joint nodes — base dim, plus glow contribution from nearby pulses
-      for (let i = 0; i < positions.length; i++) {
-        const node = positions[i];
-        let glow = 0;
-
-        for (const pulse of pulses) {
-          const elapsed = now - pulse.startTime;
-          if (elapsed < 0) continue;
-          const p = Math.min(1, elapsed / pulse.duration);
-          const tailFade = (elapsed - pulse.duration) / 800;
-          const overallFade = tailFade > 0 ? Math.max(0, 1 - tailFade) : 1;
-          const path = PATHS[pulse.pathIdx];
-          const idx = path.indexOf(i);
-          if (idx === -1) continue;
-          const totalSegs = path.length - 1;
-          const nodeProgress = idx / totalSegs;
-          const dist = Math.abs(p - nodeProgress);
-          const closeness = Math.max(0, 1 - dist * (totalSegs + 1) * 0.55);
-          glow = Math.max(glow, closeness * overallFade);
-        }
-
-        const baseAlpha = 0.20 + glow * 0.75;
-        const r = 1.7 + glow * 3.2;
-        ctx.fillStyle = 'rgba(201, 168, 76, ' + baseAlpha.toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (glow > 0.18) {
-          ctx.fillStyle = 'rgba(245, 214, 132, ' + (glow * 0.75).toFixed(3) + ')';
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, 0.9 + glow * 1.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-
-    function frame(now) {
-      if (!running) return;
-      drawFrame(now);
-      rafId = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      if (running) return;
-      running = true;
-      rafId = requestAnimationFrame(frame);
-    }
-    function stop() {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-
-    // Initial setup
-    resize();
-
-    // Reduced-motion → static snapshot with one pulse mid-traverse
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mqReduced.matches) {
-      pulses.push({ pathIdx: 0, startTime: -2500, duration: 5400 });
-      drawFrame(0);
-      return;
-    }
-
-    start();
-
-    // Pause when off-screen (battery / perf)
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) start();
-          else stop();
-        }
-      }, { threshold: 0 });
-      io.observe(canvas);
-    }
-
-    // Resize handling — debounced
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        const wasRunning = running;
-        stop();
-        resize();
-        if (wasRunning) start();
-      }, 180);
+    });
+    cta.addEventListener('click', () => {
+      const opt = select.querySelector<HTMLOptionElement>(`option[data-k="${weakest}"]`);
+      if (opt) select.value = opt.value;
     });
   })();
-  /* DEAD-CODE-END */
 
-  // Apply form — AJAX submit to Formsubmit (sends emails to manusehgal1995@gmail.com)
-  (function() {
-    const form = document.getElementById('applyForm');
+  // ── Apply form: AJAX submit to Formsubmit (emails the owner) ──
+  (function () {
+    const form = document.getElementById('applyForm') as HTMLFormElement | null;
     if (!form) return;
-    const statusEl = document.getElementById('applyFormStatus');
-    const btn = form.querySelector('.btn-full');
+    const statusEl = document.getElementById('applyFormStatus') as HTMLElement;
+    const btn = form.querySelector('.btn-full') as HTMLButtonElement;
     const originalBtnText = btn.textContent;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
-      // Honeypot — silent fail for bots
-      if (form.elements['_honey'] && form.elements['_honey'].value) return;
+      const honey = form.elements.namedItem('_honey') as HTMLInputElement | null;
+      if (honey && honey.value) return; // bots
 
       btn.disabled = true;
       btn.textContent = 'Sending…';
       statusEl.textContent = '';
-      statusEl.style.color = 'var(--muted)';
+      statusEl.style.color = 'var(--ink-soft)';
 
       try {
-        const formData = new FormData(form);
         const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: formData,
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
         });
         const data = await res.json().catch(() => ({}));
-
         if (res.ok && (data.success === 'true' || data.success === true)) {
-          btn.textContent = 'Application Sent ✓';
-          btn.style.background = '#2a5c2a';
-          btn.style.color = '#f5f0e8';
-          statusEl.textContent = "Thanks — I'll get back to you within 24 hours.";
-          statusEl.style.color = '#5ec46f';
+          btn.textContent = 'Application sent ✓';
+          btn.style.background = '#16a36d';
+          statusEl.textContent = "Thanks. I'll get back to you within 24 hours.";
+          statusEl.style.color = '#16a36d';
           form.reset();
         } else {
           throw new Error((data && (data.message || data.error)) || 'Submission failed');
@@ -950,11 +643,425 @@ import Layout from '../layouts/Layout.astro';
       } catch (err) {
         btn.disabled = false;
         btn.textContent = originalBtnText;
-        statusEl.textContent = "Something went wrong. Please WhatsApp us instead — link in the bottom right.";
-        statusEl.style.color = '#e07a5f';
+        statusEl.textContent = 'Something went wrong. Please WhatsApp us instead, using the button in the bottom right.';
+        statusEl.style.color = '#ff4b26';
       }
     });
   })();
 </script>
 
+<style>
+  /* ═════════ TOKENS ═════════ */
+  .x {
+    --c: #1f3dff;        /* cobalt */
+    --c-l: #7d93ff;      /* cobalt on dark */
+    --night: #060a20;
+    --night-2: #0e1438;
+    --ink: #0a0f2c;
+    --soft: #4b5376;
+    --mist: #f1f3fb;
+    --ln: #dfe3f2;
+    --t: #ff4b26;        /* running-track orange */
+    --win: #16a36d;
+    --disp: 'Archivo', 'Arial Black', Impact, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: clip;
+    font-family: var(--font-body);
+  }
+  .x-sec { padding: 84px 20px; position: relative; }
+  .x-wrap { max-width: 1180px; margin: 0 auto; position: relative; }
+
+  /* type */
+  .x-eye {
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--c); margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .x-eye::before { content: ''; width: 26px; height: 3px; background: currentColor; }
+  .x-eye-l { color: var(--c-l); }
+  .x-h2 {
+    font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 108%;
+    text-transform: uppercase; font-size: clamp(2.25rem, 10.4vw, 5rem); line-height: 0.9;
+    letter-spacing: -0.015em; color: var(--ink); margin-bottom: 22px; animation: none; opacity: 1;
+  }
+  .x-h2 .c { color: var(--c); }
+  .x-h2 .cl { color: var(--c-l); }
+  .x-h2 .t { color: var(--t); }
+  .x-h2-w { color: #fff; }
+  .x-lead { font-size: 1.08rem; line-height: 1.6; color: var(--soft); max-width: 640px; }
+  .x-lead b { color: var(--ink); }
+  .x-lead-w { color: rgba(255,255,255,0.72); }
+  .x-head { margin-bottom: 44px; }
+
+  /* buttons */
+  .x-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--disp); font-weight: 800; font-style: italic; font-stretch: 105%; text-transform: uppercase;
+    font-size: 0.95rem; letter-spacing: 0.02em; padding: 17px 24px; border-radius: 999px; text-decoration: none;
+    transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .x-btn:hover { transform: translateY(-2px); }
+  .x-btn span { transition: transform 0.2s; }
+  .x-btn:hover span { transform: translateX(4px); }
+  .x-btn-w { background: #fff; color: var(--c); box-shadow: 0 8px 0 rgba(6,10,32,0.25); }
+  .x-btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+  .x-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .x-btn-t { background: var(--t); color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,0.25); }
+
+  /* reveal */
+  .x.x-js .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); }
+  .x.x-js .rv.in { opacity: 1; transform: none; }
+
+  /* ═════════ HERO ═════════ */
+  .x-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(120% 80% at 100% 0%, #3d58ff 0%, transparent 55%),
+      repeating-linear-gradient(102deg, transparent 0 86px, rgba(255,255,255,0.06) 86px 88px),
+      var(--c);
+    padding: 112px 20px 64px !important;
+  }
+  .x-hero-track { position: absolute; width: 900px; height: 900px; right: -420px; bottom: -520px; fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 2; }
+  .x-hero-grid { display: grid; gap: 44px; }
+  .x-kicker {
+    display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.68rem;
+    letter-spacing: 0.12em; text-transform: uppercase; background: rgba(6,10,32,0.28); padding: 8px 14px; border-radius: 999px;
+    margin-bottom: 26px;
+  }
+  .x-live { width: 8px; height: 8px; border-radius: 50%; background: var(--t); box-shadow: 0 0 0 0 rgba(255,75,38,0.7); animation: x-pulse 1.8s infinite; flex: none; }
+  .x-h1 {
+    font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 112%;
+    text-transform: uppercase; color: #fff; font-size: clamp(3.5rem, 16.5vw, 8.6rem);
+    line-height: 0.84; letter-spacing: -0.025em; margin-bottom: 26px; opacity: 1; animation: none;
+  }
+  .x-h1 > span { display: block; animation: x-slam 0.8s cubic-bezier(.2,.9,.25,1.2) both; }
+  .x-h1 > span:nth-child(2) { animation-delay: 0.12s; }
+  .x-h1 em { font-style: italic; color: var(--t); position: relative; text-shadow: 0.05em 0.05em 0 var(--night); }
+  .x-hero-sub { font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.82); max-width: 560px; margin-bottom: 22px; }
+  .x-hero-sub b { color: #fff; }
+  .x-tagline {
+    font-family: var(--disp); font-weight: 800; font-style: italic; font-stretch: 105%; text-transform: uppercase;
+    font-size: 1.15rem; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .x-tagline span { opacity: 0.75; }
+  .x-tagline b { background: #fff; color: var(--c); padding: 2px 10px; transform: skew(-8deg); display: inline-block; }
+  .x-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .x-graph {
+    background: rgba(6,10,32,0.55); border: 1px solid rgba(255,255,255,0.16); border-radius: 22px;
+    padding: 18px 16px 14px; backdrop-filter: blur(6px); align-self: center;
+    box-shadow: 0 30px 60px -20px rgba(6,10,32,0.6);
+  }
+  .x-graph-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .x-graph-key { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.7); }
+  .x-graph-key i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .x-graph-key .k-m { background: var(--t); }
+  .x-graph-key .k-s { background: #fff; margin-left: 8px; }
+  .x-graph svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .g-grid line { stroke: rgba(255,255,255,0.1); stroke-width: 1; }
+  .g-x text { fill: rgba(255,255,255,0.5); font-family: var(--font-mono); font-size: 11px; }
+  .g-mot, .g-sys { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: x-draw 1.8s ease forwards; }
+  .g-mot { stroke: var(--t); stroke-width: 4; animation-delay: 0.4s; }
+  .g-sys { stroke: #fff; stroke-width: 5; animation-delay: 1.1s; animation-duration: 2.2s; }
+  .g-dot { fill: var(--night); stroke: var(--t); stroke-width: 3; opacity: 0; animation: x-fade 0.4s ease 1.6s forwards; }
+  .g-end { fill: #fff; opacity: 0; animation: x-fade 0.4s ease 3.1s forwards; }
+  .g-arrow { fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: x-fade 0.5s ease 1.9s forwards; }
+  .g-hand { fill: #fff; font-family: var(--font-hand); font-size: 21px; opacity: 0; animation: x-fade 0.5s ease 1.9s forwards; }
+  .x-graph figcaption { font-family: var(--font-mono); font-size: 0.62rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; margin-top: 6px; }
+
+  /* ═════════ TICKER ═════════ */
+  .x-ticker { background: var(--t); color: #fff; overflow: hidden; padding: 14px 0; border-block: 3px solid var(--night); transform: rotate(-1.2deg) scale(1.03); margin: -10px 0 0; position: relative; z-index: 2; }
+  .x-ticker-run { display: flex; width: max-content; animation: x-ticker 32s linear infinite; }
+  .x-ticker span { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 110%; text-transform: uppercase; font-size: 1.3rem; white-space: nowrap; padding: 0 14px; display: inline-flex; align-items: center; gap: 28px; }
+  .x-ticker i { font-style: normal; font-size: 0.9rem; opacity: 0.8; }
+
+  /* ═════════ 01 WHY ═════════ */
+  .x-why { padding-top: 104px; }
+  .x-truths { display: grid; gap: 18px; }
+  .x-truth {
+    position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 26px 22px 22px;
+    box-shadow: 6px 6px 0 var(--c); overflow: hidden;
+  }
+  .x-truth-n {
+    position: absolute; right: 12px; top: -8px; font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 125%;
+    font-size: 5.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--ln);
+  }
+  .x-truth h3 { position: relative; font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 105%; text-transform: uppercase; font-size: 1.45rem; line-height: 1; color: var(--ink); margin-bottom: 12px; max-width: 85%; }
+  .x-truth > p { position: relative; color: var(--soft); line-height: 1.6; font-size: 0.99rem; }
+  .x-src { font-family: var(--font-mono); font-size: 0.62rem !important; letter-spacing: 0.06em; margin-top: 8px; color: #8a91ad !important; }
+  .x-tonight { margin-top: 18px; background: var(--mist); border-radius: 12px; padding: 14px 16px; border-left: 4px solid var(--t); }
+  .x-tonight span { display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t); font-weight: 700; margin-bottom: 4px; }
+  .x-tonight p { font-size: 0.95rem; line-height: 1.5; color: var(--ink); font-weight: 500; }
+
+  /* ═════════ 02 ATHLETE MODE ═════════ */
+  .x-mode { background: var(--night); color: #fff; overflow: hidden; }
+  .x-mode::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 0% 0%, rgba(31,61,255,0.35), transparent 70%); pointer-events: none; }
+  .x-mode-top { display: grid; gap: 30px; margin-bottom: 38px; }
+  .x-switch-box { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .x-switch {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; width: 220px; height: 58px;
+    border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); cursor: pointer; padding: 0;
+    font-family: var(--disp); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 0.9rem; color: #fff;
+  }
+  .x-switch span:not(.x-knob) { position: relative; z-index: 1; text-align: center; transition: color 0.3s; }
+  .x-sw-off { color: var(--night) !important; }
+  .x-knob { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px); border-radius: 999px; background: #fff; transition: transform 0.45s cubic-bezier(.3,1.4,.5,1), background 0.3s; }
+  .x-mode.on .x-knob { transform: translateX(100%); background: var(--t); }
+  .x-mode.on .x-sw-off { color: #fff !important; }
+  .x-switch:focus-visible { outline: 3px solid var(--c-l); outline-offset: 3px; }
+  .x-score { display: flex; flex-direction: column; }
+  .x-score-k { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .x-score-v { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 115%; font-size: 3rem; line-height: 1; color: rgba(255,255,255,0.4); transition: color 0.4s; font-variant-numeric: tabular-nums; }
+  .x-mode.on .x-score-v { color: var(--t); }
+
+  .x-day { list-style: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .x-row { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+  .x-row time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--c-l); padding-top: 3px; }
+  .x-normal { font-size: 1.02rem; line-height: 1.45; color: #fff; transition: color 0.4s, opacity 0.4s; transition-delay: calc(var(--i) * 70ms); text-decoration-thickness: 2px; }
+  .x-mode.on .x-normal { color: rgba(255,255,255,0.38); text-decoration-line: line-through; text-decoration-color: rgba(255,75,38,0.8); }
+  .x-ath-w { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.5s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 70ms); }
+  .x-ath-w > .x-ath { min-height: 0; overflow: hidden; }
+  .x.x-js .x-mode:not(.on) .x-ath-w { grid-template-rows: 0fr; }
+  .x-ath {
+    font-weight: 600; font-size: 1.02rem; line-height: 1.45; color: #fff;
+  }
+  .x-ath::before { content: ''; display: block; height: 10px; }
+  .x-tag {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--c); color: #fff; padding: 3px 7px; border-radius: 4px; margin-right: 8px; vertical-align: 2px; font-weight: 700;
+  }
+  .x-mode-foot { margin-top: 26px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 760px; }
+  .x-mode-foot b { color: #fff; font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 900; }
+  .x-mode-foot span { display: block; font-family: var(--font-mono); font-size: 0.64rem; color: rgba(255,255,255,0.45); margin-top: 8px; letter-spacing: 0.04em; }
+
+  /* ═════════ 03 STAFF / COURT ═════════ */
+  .x-staff { background: var(--mist); }
+  .x-staff-grid { display: grid; gap: 26px; }
+  .x-court {
+    position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 24px; overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 36px, transparent 36px 72px),
+      var(--c);
+    box-shadow: 0 24px 50px -24px rgba(31,61,255,0.7);
+  }
+  .x-court-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .x-court-lines rect, .x-court-lines line, .x-court-lines circle, .x-court-lines path { fill: none; stroke: rgba(255,255,255,0.32); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .x-court-lines .x-play { stroke: rgba(255,255,255,0.35); stroke-dasharray: 4 6; }
+  .x-court-lines .x-play.on { stroke: var(--t); stroke-width: 3; animation: x-flow 0.9s linear infinite; }
+  .x-court-note { position: absolute; left: 7%; top: 53%; font-family: var(--font-hand); color: rgba(255,255,255,0.75); font-size: 1.05rem; transform: rotate(-4deg); pointer-events: none; display: none; }
+  .x-tok {
+    position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; z-index: 2;
+  }
+  .x-tok-n {
+    width: 54px; height: 54px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center;
+    font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 110%; font-size: 1.3rem;
+    box-shadow: 0 5px 0 rgba(6,10,32,0.35); transition: transform 0.25s cubic-bezier(.3,1.5,.5,1), background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .x-tok.is-head .x-tok-n { width: 70px; height: 70px; font-size: 1.6rem; }
+  .x-tok-k { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--night); padding: 3px 7px; border-radius: 4px; white-space: nowrap; }
+  .x-tok:hover .x-tok-n { transform: scale(1.08); }
+  .x-tok[aria-selected="true"] .x-tok-n { background: var(--t); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(255,75,38,0.32), 0 5px 0 rgba(6,10,32,0.35); }
+  .x-tok:focus-visible { outline: none; }
+  .x-tok:focus-visible .x-tok-n { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .x-panels { display: flex; flex-direction: column; justify-content: center; }
+  .x-panel { background: #fff; border-radius: 20px; padding: 26px 22px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--t); animation: x-pop 0.35s cubic-bezier(.2,.9,.3,1.2); }
+  .x-panel[hidden] { display: none; }
+  .x-pos { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
+  .x-pos span { color: var(--t); font-weight: 700; }
+  .x-panel h3 { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 110%; text-transform: uppercase; font-size: clamp(1.9rem, 8vw, 2.8rem); line-height: 0.92; color: var(--ink); margin-bottom: 10px; }
+  .x-panel-line { font-family: var(--disp); font-weight: 800; font-style: italic; font-size: 1.15rem; color: var(--c); margin-bottom: 14px; }
+  .x-panel-what { color: var(--soft); line-height: 1.6; margin-bottom: 18px; }
+  .x-panel-track { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); background: var(--mist); border-radius: 10px; padding: 12px 14px; }
+  .x-panel-track span { display: block; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; font-weight: 700; }
+  .x-panel-hint { font-family: var(--font-hand); font-size: 1.3rem; color: var(--c); margin-top: 16px; text-align: center; }
+
+  /* ═════════ 04 PROMISE ═════════ */
+  .x-promise { background: var(--c); color: #fff; overflow: hidden; }
+  .x-promise::after { content: 'REWRITE'; position: absolute; right: -0.08em; bottom: -0.2em; font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 125%; font-size: 26vw; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.08); pointer-events: none; }
+  .x-promise .x-wrap { z-index: 1; }
+  .x-versions { display: grid; gap: 34px; counter-reset: v; }
+  .x-ver { position: relative; border-radius: 18px; padding: 20px 20px 22px; }
+  .x-ver.dead { background: rgba(6,10,32,0.28); border: 2px dashed rgba(255,255,255,0.35); }
+  .x-ver.win { background: #fff; color: var(--ink); box-shadow: 8px 8px 0 var(--night); }
+  .x-ver:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -32px; transform: translateX(-50%); font-size: 1.4rem; color: rgba(255,255,255,0.7); }
+  .x-ver-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+  .x-v { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+  .x-stamp {
+    font-family: var(--disp); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.08em;
+    border: 3px solid var(--t); color: var(--t); padding: 3px 10px; border-radius: 6px; transform: rotate(-7deg); background: rgba(6,10,32,0.4);
+  }
+  .x-ver.win .x-stamp { border-color: var(--win); color: var(--win); background: #fff; }
+  .x-ver h3 { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 105%; text-transform: uppercase; font-size: 1.35rem; line-height: 1.02; margin-bottom: 8px; color: inherit; }
+  .x-ver.dead h3 { text-decoration: line-through; text-decoration-color: var(--t); text-decoration-thickness: 3px; color: rgba(255,255,255,0.7); }
+  .x-ver p { font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+  .x-ver.win p { color: var(--win); font-weight: 600; opacity: 1; }
+  .x-note { margin-top: 30px; font-family: var(--font-mono); font-size: 0.66rem; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+
+  /* ═════════ 05 CHECK ═════════ */
+  .x-check-grid { display: grid; gap: 34px; align-items: start; }
+  .x-quiz { display: grid; gap: 14px; }
+  .x-q { border: 2px solid var(--ln); border-radius: 16px; padding: 16px; transition: border-color 0.2s, background 0.2s; min-width: 0; }
+  .x-q.done { border-color: var(--c); background: #f7f8ff; }
+  .x-q legend { font-weight: 600; font-size: 1.02rem; color: var(--ink); padding: 0; margin-bottom: 12px; float: left; width: 100%; }
+  .x-q legend span { display: block; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; color: var(--c); margin-bottom: 4px; font-weight: 700; }
+  .x-opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+  .x-opt { cursor: pointer; }
+  .x-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .x-opt span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--ln); font-weight: 600; font-size: 0.92rem; color: var(--ink); background: #fff; transition: all 0.18s; }
+  .x-opt:hover span { border-color: var(--c); }
+  .x-opt input:checked + span { background: var(--c); border-color: var(--c); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 0 var(--night); }
+  .x-opt input:focus-visible + span { outline: 3px solid var(--t); outline-offset: 2px; }
+
+  .x-result { background: var(--night); color: #fff; border-radius: 24px; padding: 26px 22px; position: relative; overflow: hidden; }
+  .x-result::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(102deg, transparent 0 60px, rgba(255,255,255,0.035) 60px 62px); pointer-events: none; }
+  .x-res-k { position: relative; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-align: center; }
+  .x-dial { position: relative; width: 170px; height: 170px; margin: 12px auto 18px; }
+  .x-dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .d-bg, .d-fg { fill: none; stroke-width: 10; }
+  .d-bg { stroke: rgba(255,255,255,0.1); }
+  .d-fg { stroke: var(--t); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.7s cubic-bezier(.2,.8,.2,1); }
+  .x-dial-v { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; padding-top: 52px; }
+  .x-dial-v span { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 115%; font-size: 3.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .x-dial-v small { font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-left: 2px; }
+  .x-bars { position: relative; list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
+  .x-bars li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.65); }
+  .x-bars i { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; display: block; }
+  .x-bars b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c), var(--c-l)); border-radius: 4px; transition: width 0.6s cubic-bezier(.2,.8,.2,1); }
+  .x-res-msg { position: relative; font-size: 0.98rem; line-height: 1.55; color: rgba(255,255,255,0.8); margin-bottom: 18px; min-height: 3em; }
+  .x-res-msg :global(b) { color: var(--t); font-family: var(--disp); font-style: italic; text-transform: uppercase; }
+  .x-result .x-btn { position: relative; width: 100%; margin-bottom: 14px; }
+  .x-result .x-btn[hidden] { display: none; }
+  .x-free { position: relative; display: block; text-align: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--c-l); text-decoration: none; letter-spacing: 0.04em; }
+  .x-free:hover { color: #fff; }
+
+  /* ═════════ 06 TAPE ═════════ */
+  .x-tape { background: var(--night); color: #fff; }
+  .x-tape .x-head { margin-bottom: 30px; }
+  .x-reel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-right: -20px; padding-right: 20px; scrollbar-width: thin; scrollbar-color: var(--c) transparent; }
+  .x-clip {
+    flex: 0 0 190px; aspect-ratio: 9 / 16; border-radius: 18px; scroll-snap-align: start; position: relative; overflow: hidden;
+    background:
+      repeating-linear-gradient(102deg, transparent 0 30px, rgba(255,255,255,0.05) 30px 32px),
+      linear-gradient(165deg, var(--c) 0%, var(--night-2) 75%);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .x-clip-n { position: absolute; top: 14px; left: 14px; font-family: var(--disp); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 1.1rem; }
+  .x-clip-soon { position: absolute; bottom: 14px; left: 14px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--t); padding: 4px 8px; border-radius: 4px; }
+  .x-play-btn { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); }
+  .x-play-btn::after { content: ''; position: absolute; left: 22px; top: 17px; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+
+  /* ═════════ 07 QUOTES ═════════ */
+  .x-quote-grid { display: grid; gap: 18px; }
+  .x-quote { position: relative; background: var(--mist); border-radius: 20px; padding: 56px 22px 22px; margin: 0; }
+  .x-quote::before { content: '“'; position: absolute; top: 4px; left: 16px; font-family: var(--disp); font-weight: 900; font-size: 5rem; line-height: 1; color: var(--t); }
+  .x-quote blockquote { font-size: 1.02rem; line-height: 1.6; color: var(--ink); margin-bottom: 18px; }
+  .x-quote figcaption { display: flex; flex-direction: column; gap: 2px; border-top: 2px solid var(--ln); padding-top: 14px; }
+  .x-quote figcaption b { font-family: var(--disp); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 1.1rem; }
+  .x-quote figcaption span { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); }
+
+  /* ═════════ 08 COACH ═════════ */
+  .x-coach { background: var(--mist); }
+  .x-coach-grid { display: grid; gap: 44px; align-items: center; }
+  .x-card {
+    max-width: 340px; width: 100%; margin: 0 auto; border-radius: 22px; padding: 18px; color: #fff; transform: rotate(-2.5deg);
+    background: repeating-linear-gradient(102deg, transparent 0 40px, rgba(255,255,255,0.05) 40px 42px), linear-gradient(160deg, var(--c), #0f1fa8);
+    box-shadow: 10px 10px 0 var(--t), 0 30px 50px -20px rgba(6,10,32,0.5);
+  }
+  .x-card-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; }
+  .x-card-mono { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 125%; font-size: 6.5rem; line-height: 1; text-align: center; padding: 30px 0 18px; background: rgba(255,255,255,0.08); border-radius: 14px; margin: 14px 0 16px; letter-spacing: -0.03em; }
+  .x-card-name { font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 110%; text-transform: uppercase; font-size: 1.9rem; line-height: 1; }
+  .x-card-role { font-size: 0.9rem; opacity: 0.8; margin: 4px 0 14px; }
+  .x-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.18); border-radius: 12px; overflow: hidden; }
+  .x-card-stats div { background: rgba(6,10,32,0.45); padding: 10px 12px; }
+  .x-card-stats dt { font-family: var(--disp); font-weight: 900; font-style: italic; font-size: 0.95rem; }
+  .x-card-stats dd { font-size: 0.72rem; opacity: 0.7; }
+  .x-coach-quote { margin: 4px 0 22px; padding-left: 18px; border-left: 5px solid var(--t); font-family: var(--disp); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 1.3rem; line-height: 1.12; color: var(--ink); }
+  .x-coach-quote cite { display: block; font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 0.64rem; letter-spacing: 0.14em; color: var(--soft); margin-top: 10px; text-transform: uppercase; }
+  .x-checks { list-style: none; display: grid; gap: 10px; }
+  .x-checks li { position: relative; padding-left: 30px; color: var(--soft); line-height: 1.5; }
+  .x-checks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 6px; background: var(--c); color: #fff; font-size: 0.7rem; font-weight: 700; display: grid; place-items: center; }
+
+  /* ═════════ 09 APPLY ═════════ */
+  #apply.x-apply {
+    background:
+      radial-gradient(80% 60% at 100% 100%, rgba(255,75,38,0.25), transparent 60%),
+      repeating-linear-gradient(102deg, transparent 0 86px, rgba(255,255,255,0.05) 86px 88px),
+      var(--c);
+    color: #fff; text-align: left; border-top: 0;
+  }
+  .x-apply-grid { display: grid; gap: 36px; align-items: center; }
+  .x-steps { list-style: none; display: grid; gap: 12px; margin-top: 26px; }
+  .x-steps li { display: flex; align-items: center; gap: 14px; font-size: 1.02rem; }
+  .x-steps b { width: 38px; height: 38px; flex: none; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; font-family: var(--disp); font-weight: 900; font-style: italic; }
+  .x-form-card { background: #fff; color: var(--ink); border-radius: 22px; padding: 24px 20px; box-shadow: 10px 10px 0 var(--night); }
+  .x-form { display: grid; gap: 14px; }
+  .x-form .form-field label { color: var(--soft); }
+  .x-form .form-field input, .x-form .form-field select, .x-form .form-field textarea { border-radius: 12px; border-width: 2px; font-size: 16px; }
+  .x-form .btn-full { border-radius: 999px; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1rem; letter-spacing: 0.04em; padding: 18px; background: var(--t); }
+  .x-form .btn-full:hover { background: var(--c); }
+  .x-status { margin-top: 10px; font-size: 0.85rem; min-height: 1.2em; }
+
+  /* ═════════ KEYFRAMES ═════════ */
+  @keyframes x-draw { to { stroke-dashoffset: 0; } }
+  @keyframes x-fade { to { opacity: 1; } }
+  @keyframes x-slam { from { opacity: 0; transform: translateX(-40px) skewX(-8deg); } to { opacity: 1; transform: none; } }
+  @keyframes x-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,75,38,0.7); } 80%, 100% { box-shadow: 0 0 0 10px rgba(255,75,38,0); } }
+  @keyframes x-ticker { to { transform: translateX(-50%); } }
+  @keyframes x-flow { to { stroke-dashoffset: -20; } }
+  @keyframes x-pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .g-mot, .g-sys { stroke-dashoffset: 0; }
+    .g-dot, .g-end, .g-arrow, .g-hand { opacity: 1; }
+    .x-ticker-run { animation: none; }
+  }
+
+  /* ═════════ ≥ 760px ═════════ */
+  @media (min-width: 760px) {
+    .x-sec { padding: 110px 40px; }
+    .x-hero { padding: 150px 40px 96px !important; }
+    .x-truths { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .x-quote-grid { grid-template-columns: repeat(3, 1fr); }
+    .x-row { grid-template-columns: 90px 1fr; padding: 18px 0; }
+    .x-cell { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .x-ath::before { display: none; }
+    .x.x-js .x-mode:not(.on) .x-ath { opacity: 0; }
+    .x-ath { transition: opacity 0.4s; transition-delay: calc(var(--i) * 70ms); }
+    .x-clip { flex-basis: 220px; }
+    .x-tok-n { width: 66px; height: 66px; font-size: 1.5rem; }
+    .x-tok.is-head .x-tok-n { width: 86px; height: 86px; font-size: 1.9rem; }
+    .x-tok-k { font-size: 0.64rem; }
+    .x-court-note { display: block; }
+    .x-form { grid-template-columns: 1fr 1fr; }
+    .x-form .full { grid-column: 1 / -1; }
+    .x-form-card { padding: 32px; }
+  }
+
+  /* ═════════ ≥ 1040px ═════════ */
+  @media (min-width: 1040px) {
+    .x-hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .x-h1 { font-size: clamp(5rem, 8.2vw, 8.6rem); font-stretch: 118%; }
+    .x-mode-top { grid-template-columns: 1.3fr 0.7fr; align-items: end; }
+    .x-switch-box { justify-content: flex-end; }
+    .x-staff-grid { grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .x-versions { grid-template-columns: repeat(3, 1fr); gap: 46px; align-items: stretch; }
+    .x-ver:not(:last-child)::after { content: '→'; left: auto; right: -36px; bottom: auto; top: 50%; transform: translateY(-50%); }
+    .x-check-grid { grid-template-columns: 1.2fr 0.8fr; gap: 56px; }
+    .x-result { position: sticky; top: 100px; }
+    .x-coach-grid { grid-template-columns: 0.8fr 1.2fr; gap: 72px; }
+    .x-apply-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
+    .x-truths { grid-template-columns: repeat(4, 1fr); }
+    .x-truth h3 { max-width: none; font-size: 1.3rem; }
+  }
+
+  /* small phones */
+  @media (max-width: 380px) {
+    .x-tok-n { width: 46px; height: 46px; font-size: 1.1rem; }
+    .x-tok.is-head .x-tok-n { width: 60px; height: 60px; }
+    .x-tok-k { font-size: 0.52rem; }
+    .x-switch { width: 190px; }
+  }
+</style>
 </Layout>

@@ -93,7 +93,7 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
   }
   .chapter-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(201,168,76,0.4);
+    border-color: rgba(20,87,184,0.4);
     background: var(--surface2);
   }
   .chapter-num {
@@ -124,20 +124,20 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
     justify-content: flex-end;
   }
   @keyframes text-breathe {
-    0%,100% { color: rgba(197,241,53,0.65); text-shadow: none; }
-    50%      { color: #c5f135; text-shadow: 0 0 14px rgba(197,241,53,0.55); }
+    0%,100% { color: rgba(20, 87, 184, 0.65); text-shadow: none; }
+    50%      { color: #1457b8; text-shadow: 0 0 14px rgba(20, 87, 184, 0.55); }
   }
   .view-link {
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #c5f135;
+    color: #1457b8;
     animation: text-breathe 3s ease-in-out infinite;
   }
   .chapter-card:hover .view-link {
     animation-play-state: paused;
-    color: #c5f135;
-    text-shadow: 0 0 18px rgba(197,241,53,0.7);
+    color: #1457b8;
+    text-shadow: 0 0 18px rgba(20, 87, 184, 0.7);
   }
 
   /* CAPSTONE — full practice exam bar (set apart from the gold chapter cards) */
@@ -149,15 +149,15 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
     margin-top: 44px;
     padding: 36px 44px;
     text-decoration: none;
-    background: linear-gradient(135deg, rgba(197,241,53,0.08), rgba(197,241,53,0.015) 60%);
-    border: 1px solid rgba(197,241,53,0.3);
+    background: linear-gradient(135deg, rgba(20, 87, 184, 0.08), rgba(20, 87, 184, 0.015) 60%);
+    border: 1px solid rgba(20, 87, 184, 0.3);
     border-radius: 10px;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .exam-capstone:hover {
     transform: translateY(-3px);
-    border-color: #c5f135;
-    box-shadow: 0 14px 44px rgba(197,241,53,0.14);
+    border-color: #1457b8;
+    box-shadow: 0 14px 44px rgba(20, 87, 184, 0.14);
   }
   .ec-title {
     font-family: var(--font-display);
@@ -167,10 +167,10 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
     line-height: 1.05;
     margin-bottom: 10px;
   }
-  .ec-title em { font-style: italic; color: #c5f135; }
+  .ec-title em { font-style: italic; color: #1457b8; }
   .ec-sub {
     font-size: 0.92rem;
-    color: rgba(245,240,232,0.6);
+    color: rgba(14, 35, 56, 0.6);
     line-height: 1.6;
     max-width: 640px;
   }
@@ -179,8 +179,8 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: #c5f135;
-    color: #080808;
+    background: #1457b8;
+    color: #ffffff;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -189,7 +189,7 @@ const sortedChapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapte
     border-radius: 30px;
     transition: gap 0.25s, box-shadow 0.3s;
   }
-  .exam-capstone:hover .ec-cta { gap: 16px; box-shadow: 0 8px 24px rgba(197,241,53,0.32); }
+  .exam-capstone:hover .ec-cta { gap: 16px; box-shadow: 0 8px 24px rgba(20, 87, 184, 0.32); }
 
   @media (max-width: 768px) {
     .header-section { padding: 120px 24px 60px; }
