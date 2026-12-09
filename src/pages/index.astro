@@ -154,11 +154,11 @@ const startOptions = [
             <path d="M160 238 C 152 232, 148 224, 147 213" />
             <text x="166" y="248">most plans die here</text>
           </g>
-          <g class="g-lab g-lab-m"><rect x="24" y="4" width="100" height="22" rx="11" /><text x="74" y="19.5">MOTIVATION</text></g>
-          <g class="g-lab g-lab-s"><rect x="300" y="4" width="84" height="26" rx="13" /><text x="342" y="22">SYSTEM</text></g>
           <circle class="g-run-m" id="gRunM" cx="398" cy="228" r="6" />
           <circle class="g-halo" id="gHalo" cx="398" cy="44" r="13" />
           <circle class="g-run-s" id="gRunS" cx="398" cy="44" r="7" />
+          <g id="gLabM" transform="translate(368 250)"><g class="g-lab g-lab-m"><rect x="-50" y="-11" width="100" height="22" rx="11" /><text x="0" y="4">MOTIVATION</text></g></g>
+          <g id="gLabS" transform="translate(356 18)"><g class="g-lab g-lab-s"><rect x="-42" y="-13" width="84" height="26" rx="13" /><text x="0" y="4.5">SYSTEM</text></g></g>
         </svg>
         <div class="x-graph-key">
           <span><i class="k-m"></i><b>Motivation</b> spikes, then fades</span>
@@ -533,6 +533,8 @@ const startOptions = [
     const mot = q<SVGPathElement>('gMot'), sys = q<SVGPathElement>('gSys');
     const runM = q<SVGCircleElement>('gRunM'), runS = q<SVGCircleElement>('gRunS'), halo = q<SVGCircleElement>('gHalo');
     const scrub = q<SVGLineElement>('gScrub'), clip = q<SVGRectElement>('gClipRect');
+    const labM = q<SVGGElement>('gLabM'), labS = q<SVGGElement>('gLabS');
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const week = document.getElementById('gWeek') as HTMLElement;
     const X0 = 40, X1 = 398, CRASH_X = 146;
 
@@ -559,6 +561,10 @@ const startOptions = [
       set(runM, { cx: m.x, cy: m.y });
       set(runS, { cx: s.x, cy: s.y });
       set(halo, { cx: s.x, cy: s.y });
+      // Tags ride with their dots: motivation above it while rising, below it after the crash
+      const mBelow = m.x >= 118;
+      labM.setAttribute('transform', `translate(${clamp(m.x, 52, 368)} ${clamp(mBelow ? m.y + 22 : m.y - 22, 14, 250)})`);
+      labS.setAttribute('transform', `translate(${clamp(s.x, 44, 376)} ${clamp(s.y - 26, 18, 240)})`);
       set(scrub, { x1: x, x2: x });
       set(clip, { width: x });
       week.textContent = String(Math.round(1 + p * 11)).padStart(2, '0');
