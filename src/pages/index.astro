@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 /* ───────────────────────── CONTENT ───────────────────────── */
 
-const ticker = ['Normal life', 'Athlete system', 'Train', 'Fuel', 'Gut', 'Sleep', 'Mind', "If it doesn't click, we change it"];
+const ticker = ['Consistency comes first', 'Behaviour-change fitness', 'Normal life', 'Athlete system', 'Train', 'Fuel', 'Gut', 'Sleep', 'Mind', "If it doesn't click, we change it"];
 
 // 01 — Why change is hard (value first: every card gives something to try tonight)
 const truths = [
@@ -46,7 +46,7 @@ const day = [
 // 03 — The staff (pillars). x/y = position on the court diagram (%)
 const staff = [
   { n: '01', pos: 'Head coach',         name: 'Behaviour',  title: 'Behaviour change', line: "If it doesn't click, we change it.",
-    what: 'Habit design, implementation intentions, environment tweaks and identity work. This is the system that makes the other five actually happen, especially in the weeks you do not feel like it.',
+    what: 'Consistency comes first. Habit design, implementation intentions, environment tweaks and identity work: the system that makes the other five actually happen, especially in the weeks you do not feel like it.',
     track: 'adherence · streaks · what broke and why', x: 50, y: 50 },
   { n: '02', pos: 'Strength coach',     name: 'Train',      title: 'Pain-free strength', line: 'Move without pain. Then get strong.',
     what: 'A corrective assessment first, then progressive strength training built around your joints, your history and your calendar.',
@@ -103,7 +103,7 @@ const startOptions = [
 
 <Layout
   title="Lifelong Athletics — Change Is Hard. We Build the System."
-  description="Behaviour-change coaching that designs your normal life like an athlete's: training, nutrition, gut health, sleep and mind, tracked weekly and built with neuroscience. If it doesn't click, we change the plan, not you."
+  description="Behaviour-change focused fitness training where consistency comes first. We design your normal life like an athlete's: training, nutrition, gut health, sleep and mind, tracked weekly and built with neuroscience. If it doesn't click, we change the plan, not you."
 >
 <div class="x" id="x">
 
@@ -117,11 +117,12 @@ const startOptions = [
     </svg>
     <div class="x-wrap x-hero-grid">
       <div class="x-hero-copy">
-        <p class="x-kicker"><span class="x-live"></span>Behaviour-change coaching · Online + Chandigarh</p>
+        <p class="x-kicker"><span class="x-live"></span>Behaviour-change focused fitness training · Online + Chandigarh</p>
         <h1 class="x-h1"><span>Change</span><span>is <em>hard.</em></span></h1>
+        <p class="x-first"><span>Consistency</span> comes first.</p>
         <p class="x-hero-sub">
           You don't need more motivation. You need what athletes have: <b>a system built around their life.</b>
-          A coach, a plan, weekly tracking, recovery, and someone who rewrites the plan the moment it stops working.
+          So we train the habit before we chase the result: a coach, a plan, weekly tracking, recovery, and someone who rewrites the plan the moment it stops working.
         </p>
         <p class="x-tagline"><span>Normal life.</span> <b>Athlete system.</b></p>
         <div class="x-ctas">
@@ -825,6 +826,13 @@ const startOptions = [
   .x-h1 > span { display: block; animation: x-slam 0.8s cubic-bezier(.2,.9,.25,1.2) both; }
   .x-h1 > span:nth-child(2) { animation-delay: 0.12s; }
   .x-h1 em { font-style: italic; color: var(--c); background: #fff; display: inline-block; padding: 0.02em 0.12em 0 0.06em; transform: skew(-6deg); box-shadow: 0.08em 0.08em 0 var(--night); }
+  .x-first {
+    font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 108%; text-transform: uppercase;
+    font-size: clamp(1.25rem, 5.6vw, 1.9rem); line-height: 1; letter-spacing: 0.01em; color: #fff;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -6px 0 22px;
+  }
+  .x-first::before { content: ''; width: 34px; height: 4px; background: #fff; flex: none; }
+  .x-first span { border-bottom: 4px solid #fff; padding-bottom: 2px; }
   .x-hero-sub { font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.82); max-width: 560px; margin-bottom: 22px; }
   .x-hero-sub b { color: #fff; }
   .x-tagline {
