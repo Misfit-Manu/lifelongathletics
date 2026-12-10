@@ -119,13 +119,12 @@ const startOptions = [
       <div class="x-hero-copy">
         <p class="x-kicker"><span class="x-live"></span>Behaviour-change focused fitness training · Online + Chandigarh</p>
         <h1 class="x-h1"><span>Change</span><span>is <em>hard.</em></span></h1>
-        <p class="x-first"><span>Consistency</span> comes first.</p>
         <p class="x-hero-sub">
           We help design your whole day around a healthy lifestyle. <b>Not just one hour of fitness.</b>
         </p>
         <p class="x-tagline"><span>Normal life.</span> <b>Athlete system.</b></p>
         <div class="x-ctas">
-          <a class="x-btn x-btn-w" href="#check">Get your athlete score <span aria-hidden="true">→</span></a>
+          <a class="x-btn x-btn-w" href="#check">Get your consistency score <span aria-hidden="true">→</span></a>
           <a class="x-btn x-btn-ghost" href="#mode">See what we do</a>
         </div>
       </div>
@@ -356,7 +355,7 @@ const startOptions = [
       </div>
 
       <aside class="x-result" aria-live="polite">
-        <p class="x-res-k">Your athlete score</p>
+        <p class="x-res-k">Your consistency score</p>
         <div class="x-dial">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle class="d-bg" cx="60" cy="60" r="52" />
@@ -484,7 +483,7 @@ const startOptions = [
             <label for="f-challenge">Biggest challenge</label>
             <textarea id="f-challenge" name="Biggest Challenge" placeholder="Be as specific as you can: work hours, injuries, what you've tried before."></textarea>
           </div>
-          <input type="hidden" name="Athlete score" id="f-score" value=""/>
+          <input type="hidden" name="Consistency score" id="f-score" value=""/>
           <div class="form-submit full">
             <button type="submit" class="btn-full">Apply for coaching →</button>
             <p id="applyFormStatus" class="x-status" role="status" aria-live="polite"></p>
@@ -825,13 +824,6 @@ const startOptions = [
   .x-h1 > span { display: block; animation: x-slam 0.8s cubic-bezier(.2,.9,.25,1.2) both; }
   .x-h1 > span:nth-child(2) { animation-delay: 0.12s; }
   .x-h1 em { font-style: italic; color: var(--c); background: #fff; display: inline-block; padding: 0.02em 0.12em 0 0.06em; transform: skew(-6deg); box-shadow: 0.08em 0.08em 0 var(--night); }
-  .x-first {
-    font-family: var(--disp); font-weight: 900; font-style: italic; font-stretch: 108%; text-transform: uppercase;
-    font-size: clamp(1.25rem, 5.6vw, 1.9rem); line-height: 1; letter-spacing: 0.01em; color: #fff;
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -6px 0 22px;
-  }
-  .x-first::before { content: ''; width: 34px; height: 4px; background: #fff; flex: none; }
-  .x-first span { border-bottom: 4px solid #fff; padding-bottom: 2px; }
   .x-hero-sub { font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.82); max-width: 560px; margin-bottom: 22px; }
   .x-hero-sub b { color: #fff; }
   .x-tagline {
