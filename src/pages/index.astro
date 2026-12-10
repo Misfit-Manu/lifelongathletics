@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 /* ───────────────────────── CONTENT ───────────────────────── */
 
-const ticker = ['Consistency comes first', 'Behaviour-change fitness', 'Normal life', 'Athlete system', 'Train', 'Fuel', 'Gut', 'Sleep', 'Mind', "If it doesn't click, we change it"];
+const ticker = ['Consistency comes first', 'Behaviour-change fitness', 'Athlete system for a normal life', 'Train', 'Fuel', 'Gut', 'Sleep', 'Mind', "If it doesn't click, we change it"];
 
 // 01 — Why change is hard (value first: every card gives something to try tonight)
 const truths = [
@@ -122,7 +122,7 @@ const startOptions = [
         <p class="x-hero-sub">
           We help design your whole day around a healthy lifestyle. <b>Not just one hour of fitness.</b>
         </p>
-        <p class="x-tagline"><span>Normal life.</span> <b>Athlete system.</b></p>
+        <p class="x-tagline"><b>Athlete system</b> <span>for a normal life.</span></p>
         <div class="x-ctas">
           <a class="x-btn x-btn-w" href="#check">Get your consistency score <span aria-hidden="true">→</span></a>
           <a class="x-btn x-btn-ghost" href="#mode">See what we do</a>
@@ -830,7 +830,7 @@ const startOptions = [
     font-family: var(--disp); font-weight: 800; font-style: italic; font-stretch: 105%; text-transform: uppercase;
     font-size: 1.15rem; margin-bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   }
-  .x-tagline span { opacity: 0.75; }
+  .x-tagline span { color: #fff; }
   .x-tagline b { background: #fff; color: var(--c); padding: 2px 10px; transform: skew(-8deg); display: inline-block; }
   .x-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 
@@ -1161,6 +1161,11 @@ const startOptions = [
     .x-apply-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
     .x-truths { grid-template-columns: repeat(4, 1fr); }
     .x-truth h3 { max-width: none; font-size: 1.3rem; }
+  }
+
+  /* phones: hero buttons full width so labels stay on one line */
+  @media (max-width: 520px) {
+    .x-ctas .x-btn { width: 100%; font-size: 0.88rem; padding: 16px 18px; white-space: nowrap; }
   }
 
   /* small phones */
